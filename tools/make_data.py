@@ -126,7 +126,7 @@ L = {
  'block.spellwright.arcane_table': 'Arcane Table', 'block.spellwright.conjured_ice': 'Conjured Ice',
  'entity.spellwright.spell_bolt': 'Spell Bolt', 'entity.spellwright.spell_zone': 'Spell Area',
  'container.spellwright.arcane_table': 'Arcane Table',
- 'container.spellwright.arcane_table.help': 'Write spell pages or bind them to wands',
+ 'container.spellwright.arcane_table.help': 'Write or bind spell pages',
  'container.spellwright.arcane_table.write': 'Write a spell page',
  'container.spellwright.arcane_table.bind': 'Bind the spell to the wand',
  'container.spellwright.arcane_table.wipe': 'Wipe the selected spell',
