@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "wandwright:archmage_wand"
+    },
+    "title": {
+      "translate": "advancements.wandwright.archmage.title"
+    },
+    "description": {
+      "translate": "advancements.wandwright.archmage.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wandwright:archmage_wand"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "wandwright:arcane_table"
+}

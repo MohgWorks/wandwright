@@ -1,4 +1,4 @@
-# Spellwright
+# Wandwright
 
 Wands, spell pages and elemental reactions. Mix Ember, Frost, Storm and Verdant spells on the same target to set off combos. For Minecraft **26.4** on **Fabric** and **NeoForge** (this branch). The `1.21.1` branch is the Minecraft 1.21.1 version.
 
@@ -63,7 +63,7 @@ Abracadabra, Desk Job, Dressed for the Part, Archmage, Whispers from Below, one 
 
 ## Config
 
-`config/spellwright.json`: `spellsBreakBlocks` (default false), `pvpSpells` (true), `baseMaxMana` (100), `manaPerSecond` (2), `regenDelaySeconds` (2), `manaCostMultiplier` (1), `lootPages` (true), `disabledSpells` (list of spell names), `hudOffsetX`/`hudOffsetY`.
+`config/wandwright.json`: `spellsBreakBlocks` (default false), `pvpSpells` (true), `baseMaxMana` (100), `manaPerSecond` (2), `regenDelaySeconds` (2), `manaCostMultiplier` (1), `lootPages` (true), `disabledSpells` (list of spell names), `hudOffsetX`/`hudOffsetY`.
 
 ## Requirements
 

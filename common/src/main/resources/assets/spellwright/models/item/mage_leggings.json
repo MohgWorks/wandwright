@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "spellwright:item/mage_leggings",
-    "layer1": "spellwright:item/mage_leggings_overlay"
-  }
-}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WWW",
+    "WAW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "wandwright:mage_hood",
+    "count": 1
+  }
+}

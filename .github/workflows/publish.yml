@@ -42,7 +42,7 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: fabric/build/libs/!(*-sources|*-javadoc).jar
-          name: Spellwright ${{ steps.version.outputs.mod }} (Fabric)
+          name: Wandwright ${{ steps.version.outputs.mod }} (Fabric)
           version: ${{ steps.version.outputs.mod }}+26.4-fabric
           version-type: release
           changelog-file: CHANGELOG.md
@@ -63,7 +63,7 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: neoforge/build/libs/!(*-sources|*-javadoc).jar
-          name: Spellwright ${{ steps.version.outputs.mod }} (NeoForge)
+          name: Wandwright ${{ steps.version.outputs.mod }} (NeoForge)
           version: ${{ steps.version.outputs.mod }}+26.4-neoforge
           version-type: release
           changelog-file: CHANGELOG.md

@@ -1,0 +1,139 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "wandwright:spell",
+    "cases": [
+      {
+        "when": "wandwright:firebolt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ember_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:flame_dash",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ember_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:fireball",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ember_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:frost_bolt",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/frost_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:ice_wall",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/frost_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:blizzard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/frost_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:spark",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/storm_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:gust",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/storm_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:thunderstrike",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/storm_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:mend",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/verdant_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:entangle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/verdant_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:overgrowth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/verdant_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:blink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ender_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:pocket_void",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ender_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:recall",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/ender_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:echo_sight",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/echo_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:silence",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/echo_spell_page"
+        }
+      },
+      {
+        "when": "wandwright:sonic_pulse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "wandwright:item/echo_spell_page"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "wandwright:item/spell_page"
+    }
+  }
+}

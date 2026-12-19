@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_mage_robes",
+  "target": "wandwright:mage_leggings",
+  "result": {
+    "id": "wandwright:mage_leggings"
+  }
+}
