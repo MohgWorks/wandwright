@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spellwright:item/mage_robe",
+    "layer1": "spellwright:item/mage_robe_overlay"
+  }
+}

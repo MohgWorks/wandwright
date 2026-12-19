@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contributors": [],
+    "contact": {
+        "sources": "https://github.com/MohgWorks/spellwright",
+        "issues": "https://github.com/MohgWorks/spellwright/issues"
+    },
+    "license": "${license}",
+    "icon": "${mod_id}.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "com.mohgworks.spellwright.fabric.SpellwrightFabric"
+        ],
+        "client": [
+            "com.mohgworks.spellwright.fabric.SpellwrightFabricClient"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}"
+    },
+    "mixins": [
+        "spellwright.mixins.json"
+    ]
+}

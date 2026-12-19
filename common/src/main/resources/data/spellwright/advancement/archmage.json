@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "spellwright:archmage_wand"
+    },
+    "title": {
+      "translate": "advancements.spellwright.archmage.title"
+    },
+    "description": {
+      "translate": "advancements.spellwright.archmage.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spellwright:archmage_wand"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spellwright:arcane_table"
+}

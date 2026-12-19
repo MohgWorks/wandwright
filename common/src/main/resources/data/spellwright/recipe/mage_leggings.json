@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WWW",
+    "WAW",
+    "W W"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "spellwright:mage_leggings",
+    "count": 1
+  }
+}

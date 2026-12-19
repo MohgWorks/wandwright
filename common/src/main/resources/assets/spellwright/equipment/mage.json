@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "spellwright:mage",
+        "dyeable": {
+          "color_when_undyed": -10798434
+        }
+      },
+      {
+        "texture": "spellwright:mage_overlay"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "spellwright:mage",
+        "dyeable": {
+          "color_when_undyed": -10798434
+        }
+      },
+      {
+        "texture": "spellwright:mage_overlay"
+      }
+    ]
+  }
+}

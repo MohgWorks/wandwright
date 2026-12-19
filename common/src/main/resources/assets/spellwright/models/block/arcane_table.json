@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/dark_oak_planks",
+    "up": "spellwright:block/arcane_table_top",
+    "particle": "spellwright:block/arcane_table_side",
+    "north": "spellwright:block/arcane_table_side",
+    "south": "spellwright:block/arcane_table_side",
+    "east": "spellwright:block/arcane_table_side",
+    "west": "spellwright:block/arcane_table_side"
+  }
+}

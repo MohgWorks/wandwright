@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "LAL"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "A": "minecraft:amethyst_shard",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "spellwright:mage_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "spellwright:mage_robe"
+    },
+    "title": {
+      "translate": "advancements.spellwright.robes.title"
+    },
+    "description": {
+      "translate": "advancements.spellwright.robes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spellwright:mage_robe"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spellwright:root"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " B ",
+    "APA",
+    "OOO"
+  ],
+  "key": {
+    "B": "minecraft:book",
+    "A": "minecraft:amethyst_shard",
+    "P": "#minecraft:planks",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "spellwright:arcane_table",
+    "count": 1
+  }
+}

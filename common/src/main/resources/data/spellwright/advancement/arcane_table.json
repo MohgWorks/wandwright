@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "spellwright:arcane_table"
+    },
+    "title": {
+      "translate": "advancements.spellwright.arcane_table.title"
+    },
+    "description": {
+      "translate": "advancements.spellwright.arcane_table.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spellwright:arcane_table"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spellwright:root"
+}
