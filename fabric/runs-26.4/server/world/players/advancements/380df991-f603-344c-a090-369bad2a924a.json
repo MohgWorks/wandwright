@@ -11,19 +11,19 @@
     },
     "done": false
   },
-  "spellwright:archmage": {
+  "wandwright:archmage": {
     "criteria": {
       "has": "2026-12-19 17:28:44 +0000"
     },
     "done": true
   },
-  "spellwright:first_spell": {
+  "wandwright:first_spell": {
     "criteria": {
       "done": "2026-12-19 17:28:46 +0000"
     },
     "done": true
   },
-  "spellwright:chemist": {
+  "wandwright:chemist": {
     "criteria": {
       "conduct": "2026-12-19 17:29:01 +0000",
       "wildfire": "2026-12-19 17:28:48 +0000",
@@ -31,13 +31,13 @@
     },
     "done": false
   },
-  "spellwright:reaction/wildfire": {
+  "wandwright:reaction/wildfire": {
     "criteria": {
       "done": "2026-12-19 17:28:48 +0000"
     },
     "done": true
   },
-  "spellwright:reaction/conduct": {
+  "wandwright:reaction/conduct": {
     "criteria": {
       "done": "2026-12-19 17:29:01 +0000"
     },
@@ -61,7 +61,7 @@
     },
     "done": true
   },
-  "spellwright:echo": {
+  "wandwright:echo": {
     "criteria": {
       "done": "2026-12-19 17:30:54 +0000"
     },
@@ -217,19 +217,19 @@
     },
     "done": true
   },
-  "spellwright:root": {
+  "wandwright:root": {
     "criteria": {
       "has": "2026-12-19 17:31:06 +0000"
     },
     "done": true
   },
-  "spellwright:robes": {
+  "wandwright:robes": {
     "criteria": {
       "has": "2026-12-19 17:32:54 +0000"
     },
     "done": true
   },
-  "spellwright:reaction/thermal_shock": {
+  "wandwright:reaction/thermal_shock": {
     "criteria": {
       "done": "2026-12-19 17:41:13 +0000"
     },

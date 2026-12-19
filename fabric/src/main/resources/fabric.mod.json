@@ -9,18 +9,18 @@
     ],
     "contributors": [],
     "contact": {
-        "sources": "https://github.com/MohgWorks/spellwright",
-        "issues": "https://github.com/MohgWorks/spellwright/issues"
+        "sources": "https://github.com/MohgWorks/wandwright",
+        "issues": "https://github.com/MohgWorks/wandwright/issues"
     },
     "license": "${license}",
     "icon": "${mod_id}.png",
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.mohgworks.spellwright.fabric.SpellwrightFabric"
+            "com.mohgworks.wandwright.fabric.WandwrightFabric"
         ],
         "client": [
-            "com.mohgworks.spellwright.fabric.SpellwrightFabricClient"
+            "com.mohgworks.wandwright.fabric.WandwrightFabricClient"
         ]
     },
     "depends": {
@@ -30,6 +30,6 @@
         "java": ">=${java_version}"
     },
     "mixins": [
-        "spellwright.mixins.json"
+        "wandwright.mixins.json"
     ]
 }

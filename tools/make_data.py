@@ -1,8 +1,8 @@
-"""(1.21.1 branch) Writes Spellwright's JSON: item model definitions, models, blockstates, recipes, advancements,
+"""(1.21.1 branch) Writes Wandwright's JSON: item model definitions, models, blockstates, recipes, advancements,
 loot tables, tags, equipment and the English lang file. Usage: python3 tools/make_data.py"""
 import json, os
 R = os.path.join(os.path.dirname(__file__), '..', 'common/src/main/resources')
-A = R + '/assets/spellwright'; D = R + '/data/spellwright'
+A = R + '/assets/wandwright'; D = R + '/data/wandwright'
 def w(path, obj):
     if '/items/' in path or '/equipment/' in path: return  # 26.x only
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -38,133 +38,133 @@ def gen_model(name, layers):
 
 # items
 for n in WANDS:
-    gen_model(n, [f'spellwright:item/{n}'])
-    w(f'{A}/models/item/{n}.json', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'spellwright:item/{n}'}})
-    w(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{n}'}})
+    gen_model(n, [f'wandwright:item/{n}'])
+    w(f'{A}/models/item/{n}.json', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'wandwright:item/{n}'}})
+    w(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'wandwright:item/{n}'}})
 for s in SCHOOLS:
-    gen_model(f'{s}_spell_page', [f'spellwright:item/{s}_spell_page'])
-    gen_model(f'{s}_orb', [f'spellwright:item/{s}_orb'])
-    w(f'{A}/items/{s}_orb.json', {'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{s}_orb'}})
-w(f'{A}/models/item/spell_page.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'spellwright:item/spell_page'},
-    'overrides': [{'predicate': {'spellwright:school': (i + 1) / 10 - 0.05}, 'model': f'spellwright:item/{s}_spell_page'} for i, s in enumerate(SCHOOLS)]})
-w(f'{A}/items/spell_page.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:component', 'component': 'spellwright:spell',
-    'cases': [{'when': f'spellwright:{n}', 'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{s}_spell_page'}} for n, s, _, _ in SPELLS],
-    'fallback': {'type': 'minecraft:model', 'model': 'spellwright:item/spell_page'}}})
+    gen_model(f'{s}_spell_page', [f'wandwright:item/{s}_spell_page'])
+    gen_model(f'{s}_orb', [f'wandwright:item/{s}_orb'])
+    w(f'{A}/items/{s}_orb.json', {'model': {'type': 'minecraft:model', 'model': f'wandwright:item/{s}_orb'}})
+w(f'{A}/models/item/spell_page.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'wandwright:item/spell_page'},
+    'overrides': [{'predicate': {'wandwright:school': (i + 1) / 10 - 0.05}, 'model': f'wandwright:item/{s}_spell_page'} for i, s in enumerate(SCHOOLS)]})
+w(f'{A}/items/spell_page.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:component', 'component': 'wandwright:spell',
+    'cases': [{'when': f'wandwright:{n}', 'model': {'type': 'minecraft:model', 'model': f'wandwright:item/{s}_spell_page'}} for n, s, _, _ in SPELLS],
+    'fallback': {'type': 'minecraft:model', 'model': 'wandwright:item/spell_page'}}})
 for n in ROBES:
-    gen_model(n, [f'spellwright:item/{n}', f'spellwright:item/{n}_overlay'])
-    w(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{n}', 'tints': [{'type': 'minecraft:dye', 'default': ROBE_COLOR}]}})
+    gen_model(n, [f'wandwright:item/{n}', f'wandwright:item/{n}_overlay'])
+    w(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'wandwright:item/{n}', 'tints': [{'type': 'minecraft:dye', 'default': ROBE_COLOR}]}})
 w(f'{A}/equipment/mage.json', {'layers': {
-    'humanoid': [{'texture': 'spellwright:mage', 'dyeable': {'color_when_undyed': ROBE_COLOR}}, {'texture': 'spellwright:mage_overlay'}],
-    'humanoid_leggings': [{'texture': 'spellwright:mage', 'dyeable': {'color_when_undyed': ROBE_COLOR}}, {'texture': 'spellwright:mage_overlay'}]}})
+    'humanoid': [{'texture': 'wandwright:mage', 'dyeable': {'color_when_undyed': ROBE_COLOR}}, {'texture': 'wandwright:mage_overlay'}],
+    'humanoid_leggings': [{'texture': 'wandwright:mage', 'dyeable': {'color_when_undyed': ROBE_COLOR}}, {'texture': 'wandwright:mage_overlay'}]}})
 
 # blocks
-w(f'{A}/blockstates/arcane_table.json', {'variants': {'': {'model': 'spellwright:block/arcane_table'}}})
+w(f'{A}/blockstates/arcane_table.json', {'variants': {'': {'model': 'wandwright:block/arcane_table'}}})
 w(f'{A}/models/block/arcane_table.json', {'parent': 'minecraft:block/cube', 'textures': {
-    'down': 'minecraft:block/dark_oak_planks', 'up': 'spellwright:block/arcane_table_top', 'particle': 'spellwright:block/arcane_table_side',
-    'north': 'spellwright:block/arcane_table_side', 'south': 'spellwright:block/arcane_table_side',
-    'east': 'spellwright:block/arcane_table_side', 'west': 'spellwright:block/arcane_table_side'}})
-w(f'{A}/items/arcane_table.json', {'model': {'type': 'minecraft:model', 'model': 'spellwright:block/arcane_table'}})
-w(f'{A}/blockstates/conjured_ice.json', {'variants': {'': {'model': 'spellwright:block/conjured_ice'}}})
-w(f'{A}/models/block/conjured_ice.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'spellwright:block/conjured_ice'}})
+    'down': 'minecraft:block/dark_oak_planks', 'up': 'wandwright:block/arcane_table_top', 'particle': 'wandwright:block/arcane_table_side',
+    'north': 'wandwright:block/arcane_table_side', 'south': 'wandwright:block/arcane_table_side',
+    'east': 'wandwright:block/arcane_table_side', 'west': 'wandwright:block/arcane_table_side'}})
+w(f'{A}/items/arcane_table.json', {'model': {'type': 'minecraft:model', 'model': 'wandwright:block/arcane_table'}})
+w(f'{A}/blockstates/conjured_ice.json', {'variants': {'': {'model': 'wandwright:block/conjured_ice'}}})
+w(f'{A}/models/block/conjured_ice.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'wandwright:block/conjured_ice'}})
 w(f'{D}/loot_table/blocks/arcane_table.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0,
-    'entries': [{'type': 'minecraft:item', 'name': 'spellwright:arcane_table'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-w(R + '/data/minecraft/tags/block/mineable/axe.json', {'values': ['spellwright:arcane_table']})
-w(R + '/data/minecraft/tags/block/mineable/pickaxe.json', {'values': ['spellwright:conjured_ice']})
+    'entries': [{'type': 'minecraft:item', 'name': 'wandwright:arcane_table'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+w(R + '/data/minecraft/tags/block/mineable/axe.json', {'values': ['wandwright:arcane_table']})
+w(R + '/data/minecraft/tags/block/mineable/pickaxe.json', {'values': ['wandwright:conjured_ice']})
 
 # recipes
 def shaped(name, pattern, key, result, count=1):
     w(f'{D}/recipe/{name}.json', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
         'key': {k: ({'tag': v[1:]} if v.startswith('#') else {'item': v}) for k, v in key.items()}, 'result': {'id': result, 'count': count}})
-shaped('apprentice_wand', ['  A', ' S ', 'S  '], {'A': 'minecraft:amethyst_shard', 'S': 'minecraft:stick'}, 'spellwright:apprentice_wand')
-shaped('arcane_table', [' B ', 'APA', 'OOO'], {'B': 'minecraft:book', 'A': 'minecraft:amethyst_shard', 'P': '#minecraft:planks', 'O': 'minecraft:obsidian'}, 'spellwright:arcane_table')
+shaped('apprentice_wand', ['  A', ' S ', 'S  '], {'A': 'minecraft:amethyst_shard', 'S': 'minecraft:stick'}, 'wandwright:apprentice_wand')
+shaped('arcane_table', [' B ', 'APA', 'OOO'], {'B': 'minecraft:book', 'A': 'minecraft:amethyst_shard', 'P': '#minecraft:planks', 'O': 'minecraft:obsidian'}, 'wandwright:arcane_table')
 robe_patterns = {'mage_hood': ['WWW', 'WAW'], 'mage_robe': ['WAW', 'WWW', 'WWW'], 'mage_leggings': ['WWW', 'WAW', 'W W'], 'mage_boots': ['W W', 'LAL']}
 for n, pat in robe_patterns.items():
     key = {'W': '#minecraft:wool', 'A': 'minecraft:amethyst_shard'}
     if 'L' in ''.join(pat): key['L'] = 'minecraft:leather'
-    shaped(n, pat, key, f'spellwright:{n}')
+    shaped(n, pat, key, f'wandwright:{n}')
 
 # robes are dyed like leather armor (vanilla armor_dye recipe reads this tag)
-w(R + '/data/minecraft/tags/item/dyeable.json', {'values': [f'spellwright:{n}' for n in ROBES]})
+w(R + '/data/minecraft/tags/item/dyeable.json', {'values': [f'wandwright:{n}' for n in ROBES]})
 
 # advancements
 def adv(path, icon, title, desc, parent=None, criteria=None, frame='task', hidden=False, toast=True):
-    obj = {'display': {'icon': {'id': icon}, 'title': {'translate': f'advancements.spellwright.{path.replace("/", ".")}.title'},
-           'description': {'translate': f'advancements.spellwright.{path.replace("/", ".")}.description'},
+    obj = {'display': {'icon': {'id': icon}, 'title': {'translate': f'advancements.wandwright.{path.replace("/", ".")}.title'},
+           'description': {'translate': f'advancements.wandwright.{path.replace("/", ".")}.description'},
            'frame': frame, 'show_toast': toast, 'announce_to_chat': toast, 'hidden': hidden},
            'criteria': criteria or {'done': {'trigger': 'minecraft:impossible'}}}
     if parent: obj['parent'] = parent
     else: obj['display']['background'] = 'minecraft:block/amethyst_block'
     w(f'{D}/advancement/{path}.json', obj)
-    LANG[f'advancements.spellwright.{path.replace("/", ".")}.title'] = title
-    LANG[f'advancements.spellwright.{path.replace("/", ".")}.description'] = desc
+    LANG[f'advancements.wandwright.{path.replace("/", ".")}.title'] = title
+    LANG[f'advancements.wandwright.{path.replace("/", ".")}.description'] = desc
 LANG = {}
 def has(item): return {'has': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': item}]}}}
-adv('root', 'spellwright:apprentice_wand', 'Spellwright', 'Make an Apprentice Wand', criteria=has('spellwright:apprentice_wand'), toast=False)
-adv('first_spell', 'spellwright:firebolt_orb' if False else 'spellwright:ember_orb', 'Abracadabra', 'Cast your first spell', 'spellwright:root')
-adv('arcane_table', 'spellwright:arcane_table', 'Desk Job', 'Make an Arcane Table', 'spellwright:root', has('spellwright:arcane_table'))
-adv('archmage', 'spellwright:archmage_wand', 'Archmage', 'Upgrade a wand all the way to Archmage', 'spellwright:arcane_table', has('spellwright:archmage_wand'), frame='challenge')
-adv('robes', 'spellwright:mage_robe', 'Dressed for the Part', 'Make a Mage Robe', 'spellwright:root', has('spellwright:mage_robe'))
-adv('echo', 'spellwright:echo_orb', 'Whispers from Below', 'Cast an Echo spell found in an ancient city', 'spellwright:first_spell', frame='goal')
-REACT = [('thermal_shock', 'Thermal Shock', 'Hit a Chilled target with Ember', 'spellwright:ember_orb'),
-         ('steam_burst', 'Steam Burst', 'Hit a Scorched target with Frost', 'spellwright:frost_orb'),
-         ('shatter', 'Shatter', 'Hit a Chilled target with Storm', 'spellwright:storm_orb'),
-         ('wildfire', 'Wildfire', 'Hit a Rooted target with Ember', 'spellwright:verdant_orb'),
-         ('conduct', 'Conduct', 'Hit a Charged target with Storm while it\'s wet', 'spellwright:storm_orb')]
+adv('root', 'wandwright:apprentice_wand', 'Wandwright', 'Make an Apprentice Wand', criteria=has('wandwright:apprentice_wand'), toast=False)
+adv('first_spell', 'wandwright:firebolt_orb' if False else 'wandwright:ember_orb', 'Abracadabra', 'Cast your first spell', 'wandwright:root')
+adv('arcane_table', 'wandwright:arcane_table', 'Desk Job', 'Make an Arcane Table', 'wandwright:root', has('wandwright:arcane_table'))
+adv('archmage', 'wandwright:archmage_wand', 'Archmage', 'Upgrade a wand all the way to Archmage', 'wandwright:arcane_table', has('wandwright:archmage_wand'), frame='challenge')
+adv('robes', 'wandwright:mage_robe', 'Dressed for the Part', 'Make a Mage Robe', 'wandwright:root', has('wandwright:mage_robe'))
+adv('echo', 'wandwright:echo_orb', 'Whispers from Below', 'Cast an Echo spell found in an ancient city', 'wandwright:first_spell', frame='goal')
+REACT = [('thermal_shock', 'Thermal Shock', 'Hit a Chilled target with Ember', 'wandwright:ember_orb'),
+         ('steam_burst', 'Steam Burst', 'Hit a Scorched target with Frost', 'wandwright:frost_orb'),
+         ('shatter', 'Shatter', 'Hit a Chilled target with Storm', 'wandwright:storm_orb'),
+         ('wildfire', 'Wildfire', 'Hit a Rooted target with Ember', 'wandwright:verdant_orb'),
+         ('conduct', 'Conduct', 'Hit a Charged target with Storm while it\'s wet', 'wandwright:storm_orb')]
 for k, t, d, icon in REACT:
-    adv(f'reaction/{k}', icon, t, d, 'spellwright:first_spell')
-adv('chemist', 'spellwright:master_wand', 'Chemist', 'Set off all five reactions', 'spellwright:reaction/thermal_shock',
+    adv(f'reaction/{k}', icon, t, d, 'wandwright:first_spell')
+adv('chemist', 'wandwright:master_wand', 'Chemist', 'Set off all five reactions', 'wandwright:reaction/thermal_shock',
     {k: {'trigger': 'minecraft:impossible'} for k, _, _, _ in REACT}, frame='challenge')
 
 # lang
 L = {
- 'itemGroup.spellwright': 'Spellwright',
- 'item.spellwright.apprentice_wand': 'Apprentice Wand', 'item.spellwright.adept_wand': 'Adept Wand',
- 'item.spellwright.master_wand': 'Master Wand', 'item.spellwright.archmage_wand': 'Archmage Wand',
- 'item.spellwright.spell_page': 'Blank Spell Page', 'item.spellwright.spell_page.named': 'Spell Page: %s',
- 'item.spellwright.mage_hood': 'Mage Hood', 'item.spellwright.mage_robe': 'Mage Robe',
- 'item.spellwright.mage_leggings': 'Mage Leggings', 'item.spellwright.mage_boots': 'Mage Boots',
- 'block.spellwright.arcane_table': 'Arcane Table', 'block.spellwright.conjured_ice': 'Conjured Ice',
- 'entity.spellwright.spell_bolt': 'Spell Bolt', 'entity.spellwright.spell_zone': 'Spell Area',
- 'container.spellwright.arcane_table': 'Arcane Table',
- 'container.spellwright.arcane_table.help': 'Write or bind spell pages',
- 'container.spellwright.arcane_table.write': 'Write a spell page',
- 'container.spellwright.arcane_table.bind': 'Bind the spell to the wand',
- 'container.spellwright.arcane_table.wipe': 'Wipe the selected spell',
- 'container.spellwright.arcane_table.upgrade': 'Upgrade the wand',
- 'effect.spellwright.scorched': 'Scorched', 'effect.spellwright.chilled': 'Chilled', 'effect.spellwright.charged': 'Charged',
- 'effect.spellwright.rooted': 'Rooted', 'effect.spellwright.stunned': 'Stunned', 'effect.spellwright.silenced': 'Silenced',
- 'key.spellwright.next_spell': 'Next spell (sneak: previous)', 'key.spellwright.previous_spell': 'Previous spell',
- 'key.categories.spellwright': 'Spellwright',
- 'spellwright.mana': 'mana',
- 'spellwright.hud.no_spells': 'No spells',
- 'spellwright.cost': 'Cost: %s levels',
- 'spellwright.wand.empty': 'No spells. Bind a spell page at an Arcane Table.',
- 'spellwright.wand.no_mana': 'Not enough mana',
- 'spellwright.wand.disabled': 'That spell is turned off on this server',
- 'spellwright.wand.slots': 'Spells: %s/%s',
- 'spellwright.wand.max_tier': 'Holds spells up to %s',
- 'spellwright.wand.discount': '%s%% less mana',
- 'spellwright.wand.hint_switch': 'Press V to switch spells (sneak + V to go back)',
- 'spellwright.wand.hint_bind': 'Bind spell pages at an Arcane Table',
- 'spellwright.page.cost': '%s mana, %s s cooldown',
- 'spellwright.page.hint': 'Bind it to a wand at an Arcane Table, or sneak + use to read it once',
- 'spellwright.bind.already': 'The wand already knows this spell',
- 'spellwright.bind.full': 'The wand has no free slot',
- 'spellwright.bind.tier': 'This wand only holds spells up to %s',
- 'spellwright.bind.tier_short': 'Spell too strong for this wand',
- 'spellwright.wipe.empty': 'The wand has no spells to wipe',
- 'spellwright.robe.mana': '+%s Max Mana', 'spellwright.robe.regen': '+%s%% Mana Regen',
- 'spellwright.recall.start': 'Recalling... stand still', 'spellwright.recall.cancelled': 'Recall cancelled',
- 'spellwright.recall.done': 'Home sweet home',
- 'spellwright.tier.novice': 'Novice', 'spellwright.tier.adept': 'Adept', 'spellwright.tier.master': 'Master',
- 'spellwright.reaction.thermal_shock': 'Thermal Shock!', 'spellwright.reaction.steam_burst': 'Steam Burst!',
- 'spellwright.reaction.shatter': 'Shatter!', 'spellwright.reaction.wildfire': 'Wildfire!', 'spellwright.reaction.conduct': 'Conduct!',
+ 'itemGroup.wandwright': 'Wandwright',
+ 'item.wandwright.apprentice_wand': 'Apprentice Wand', 'item.wandwright.adept_wand': 'Adept Wand',
+ 'item.wandwright.master_wand': 'Master Wand', 'item.wandwright.archmage_wand': 'Archmage Wand',
+ 'item.wandwright.spell_page': 'Blank Spell Page', 'item.wandwright.spell_page.named': 'Spell Page: %s',
+ 'item.wandwright.mage_hood': 'Mage Hood', 'item.wandwright.mage_robe': 'Mage Robe',
+ 'item.wandwright.mage_leggings': 'Mage Leggings', 'item.wandwright.mage_boots': 'Mage Boots',
+ 'block.wandwright.arcane_table': 'Arcane Table', 'block.wandwright.conjured_ice': 'Conjured Ice',
+ 'entity.wandwright.spell_bolt': 'Spell Bolt', 'entity.wandwright.spell_zone': 'Spell Area',
+ 'container.wandwright.arcane_table': 'Arcane Table',
+ 'container.wandwright.arcane_table.help': 'Write or bind spell pages',
+ 'container.wandwright.arcane_table.write': 'Write a spell page',
+ 'container.wandwright.arcane_table.bind': 'Bind the spell to the wand',
+ 'container.wandwright.arcane_table.wipe': 'Wipe the selected spell',
+ 'container.wandwright.arcane_table.upgrade': 'Upgrade the wand',
+ 'effect.wandwright.scorched': 'Scorched', 'effect.wandwright.chilled': 'Chilled', 'effect.wandwright.charged': 'Charged',
+ 'effect.wandwright.rooted': 'Rooted', 'effect.wandwright.stunned': 'Stunned', 'effect.wandwright.silenced': 'Silenced',
+ 'key.wandwright.next_spell': 'Next spell (sneak: previous)', 'key.wandwright.previous_spell': 'Previous spell',
+ 'key.categories.wandwright': 'Wandwright',
+ 'wandwright.mana': 'mana',
+ 'wandwright.hud.no_spells': 'No spells',
+ 'wandwright.cost': 'Cost: %s levels',
+ 'wandwright.wand.empty': 'No spells. Bind a spell page at an Arcane Table.',
+ 'wandwright.wand.no_mana': 'Not enough mana',
+ 'wandwright.wand.disabled': 'That spell is turned off on this server',
+ 'wandwright.wand.slots': 'Spells: %s/%s',
+ 'wandwright.wand.max_tier': 'Holds spells up to %s',
+ 'wandwright.wand.discount': '%s%% less mana',
+ 'wandwright.wand.hint_switch': 'Press V to switch spells (sneak + V to go back)',
+ 'wandwright.wand.hint_bind': 'Bind spell pages at an Arcane Table',
+ 'wandwright.page.cost': '%s mana, %s s cooldown',
+ 'wandwright.page.hint': 'Bind it to a wand at an Arcane Table, or sneak + use to read it once',
+ 'wandwright.bind.already': 'The wand already knows this spell',
+ 'wandwright.bind.full': 'The wand has no free slot',
+ 'wandwright.bind.tier': 'This wand only holds spells up to %s',
+ 'wandwright.bind.tier_short': 'Spell too strong for this wand',
+ 'wandwright.wipe.empty': 'The wand has no spells to wipe',
+ 'wandwright.robe.mana': '+%s Max Mana', 'wandwright.robe.regen': '+%s%% Mana Regen',
+ 'wandwright.recall.start': 'Recalling... stand still', 'wandwright.recall.cancelled': 'Recall cancelled',
+ 'wandwright.recall.done': 'Home sweet home',
+ 'wandwright.tier.novice': 'Novice', 'wandwright.tier.adept': 'Adept', 'wandwright.tier.master': 'Master',
+ 'wandwright.reaction.thermal_shock': 'Thermal Shock!', 'wandwright.reaction.steam_burst': 'Steam Burst!',
+ 'wandwright.reaction.shatter': 'Shatter!', 'wandwright.reaction.wildfire': 'Wildfire!', 'wandwright.reaction.conduct': 'Conduct!',
 }
 for s in SCHOOLS:
-    L[f'spellwright.school.{s}'] = s.title()
-    L[f'item.spellwright.{s}_orb'] = f'{s.title()} Orb'
+    L[f'wandwright.school.{s}'] = s.title()
+    L[f'item.wandwright.{s}_orb'] = f'{s.title()} Orb'
 for n, s, t, d in SPELLS:
-    L[f'spell.spellwright.{n}'] = t; L[f'spell.spellwright.{n}.desc'] = d
+    L[f'spell.wandwright.{n}'] = t; L[f'spell.wandwright.{n}.desc'] = d
 L.update(LANG)
 w(f'{A}/lang/en_us.json', L)
 print('data written')

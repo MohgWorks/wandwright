@@ -1,6 +1,6 @@
-**Spellwright** adds wands, spell pages and a mana bar, and its spells work together. Most spells leave a mark on what they hit, and the right follow-up sets off a reaction.
+**Wandwright** adds wands, spell pages and a mana bar, and its spells work together. Most spells leave a mark on what they hit, and the right follow-up sets off a reaction.
 
-![Thermal Shock](https://raw.githubusercontent.com/MohgWorks/spellwright/main/docs/screenshots/thermal-shock.jpg)
+![Thermal Shock](https://raw.githubusercontent.com/MohgWorks/wandwright/main/docs/screenshots/thermal-shock.jpg)
 
 ### Reactions
 
@@ -23,7 +23,7 @@
 
 Build an **Arcane Table** and write spell pages from paper, lapis and a reagent (coal for Firebolt, a breeze rod for Thunderstrike, and so on), paid for with XP. Bind pages to a wand, then press **V** to switch between them. Pages also show up in dungeons, temples, mansions, stronghold libraries, end cities and trial vaults.
 
-![Mage Robes](https://raw.githubusercontent.com/MohgWorks/spellwright/main/docs/screenshots/mage-robes.jpg)
+![Mage Robes](https://raw.githubusercontent.com/MohgWorks/wandwright/main/docs/screenshots/mage-robes.jpg)
 
 ### Wands and robes
 
@@ -31,10 +31,10 @@ Upgrade your wand from Apprentice to Adept, Master and Archmage at the table for
 
 ### Server friendly
 
-Spells don't break blocks unless you turn it on. PvP spells, mana numbers, loot pages and single spells can all be changed in `config/spellwright.json`.
+Spells don't break blocks unless you turn it on. PvP spells, mana numbers, loot pages and single spells can all be changed in `config/wandwright.json`.
 
 All code and art are original.
 
 **Versions:** Minecraft 26.4 / 26.4.1 and 1.21.1, on Fabric (needs Fabric API) and NeoForge. Install on both client and server.
 
-Source and issues: https://github.com/MohgWorks/spellwright
+Source and issues: https://github.com/MohgWorks/wandwright

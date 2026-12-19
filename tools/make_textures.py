@@ -1,5 +1,5 @@
-"""Builds every Spellwright texture. Usage: python3 tools/make_textures.py
-Writes into common/src/main/resources/assets/spellwright/textures.
+"""Builds every Wandwright texture. Usage: python3 tools/make_textures.py
+Writes into common/src/main/resources/assets/wandwright/textures.
 Wands, pages, Arcane Table and mana crystals come from art.py (the design sheet);
 everything else is drawn here."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image
 from art import WANDS, SCHOOLS, page, table_top, table_side, mana, C, sprite, PAGE
 
-ROOT = os.path.join(os.path.dirname(__file__), '..', 'common/src/main/resources/assets/spellwright/textures')
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'common/src/main/resources/assets/wandwright/textures')
 def out(rel, im):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); im.save(p)
 

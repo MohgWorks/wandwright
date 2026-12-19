@@ -1,6 +1,6 @@
 [19Dec2026 17:36:05.376] [main/INFO] [net.neoforged.fml.startup.Entrypoint/]: JVM Uptime at startup: 105ms
 [19Dec2026 17:36:05.392] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Starting FancyModLoader version 13.0.0 (CLIENT in DEV)
-[19Dec2026 17:36:05.392] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Game directory: /home/user/spellwright/neoforge/runs/client
+[19Dec2026 17:36:05.392] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Game directory: /home/user/wandwright/neoforge/runs/client
 [19Dec2026 17:36:05.438] [main/INFO] [net.neoforged.fml.loading.EarlyServiceDiscovery/]: Found 2 early service jars (out of 99) in 19ms
 [19Dec2026 17:36:05.440] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Early Services:
 [19Dec2026 17:36:05.441] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/13.0.0/ffb56e6a27fdaef76c8e70b3f1a679bd0eece2a4/earlydisplay-13.0.0.jar
@@ -8,7 +8,7 @@
 [19Dec2026 17:36:05.450] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
 [19Dec2026 17:36:06.028] [main/INFO] [net.neoforged.fml.earlydisplay.render.backend.opengl.GlRenderer/]: GL info: llvmpipe (LLVM 20.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Mesa
 [19Dec2026 17:36:06.087] [ForkJoinPool.commonPool-worker-1/INFO] [net.neoforged.fml.loading.moddiscovery.locators.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
-[19Dec2026 17:36:06.177] [ForkJoinPool.commonPool-worker-1/INFO] [net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator/CORE]: Got mod coordinates spellwright%%/home/user/spellwright/neoforge/build/classes/java/main:spellwright%%/home/user/spellwright/neoforge/build/resources/main from env
+[19Dec2026 17:36:06.177] [ForkJoinPool.commonPool-worker-1/INFO] [net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator/CORE]: Got mod coordinates wandwright%%/home/user/wandwright/neoforge/build/classes/java/main:wandwright%%/home/user/wandwright/neoforge/build/resources/main from env
 [19Dec2026 17:36:06.337] [ForkJoinPool.commonPool-worker-1/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
 [19Dec2026 17:36:06.343] [ForkJoinPool.commonPool-worker-1/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
@@ -16,16 +16,16 @@
 
 		Minecraft 26.4.1 (minecraft)
 		NeoForge 26.4.1.0-beta (neoforge)
-		Spellwright 1.0.0 (spellwright)
+		Wandwright 1.0.0 (wandwright)
 [19Dec2026 17:36:06.621] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/root/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=FML Env=CLIENT
 [19Dec2026 17:36:06.641] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Plugins:
 [19Dec2026 17:36:06.644] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.0-beta/fe7c415370d9ca69a1f64264f4b1f6d82d7ae424/neoforge-26.4.1.0-beta-universal.jar > net.neoforged.neoforge-coremods-26.4.1.0-beta.jar
 [19Dec2026 17:36:06.734] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Building game content classloader:
- - minecraft (composite(filtered(jar(/home/user/spellwright/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.0-beta.jar)), filtered(jar(/home/user/spellwright/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.0-beta.jar))))
+ - minecraft (composite(filtered(jar(/home/user/wandwright/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.0-beta.jar)), filtered(jar(/home/user/wandwright/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.0-beta.jar))))
  - mixinextras.neoforge (jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.0-beta/fe7c415370d9ca69a1f64264f4b1f6d82d7ae424/neoforge-26.4.1.0-beta-universal.jar > mixinextras-neoforge-0.5.5.jar))
  - neoforge (composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.0-beta/fe7c415370d9ca69a1f64264f4b1f6d82d7ae424/neoforge-26.4.1.0-beta-universal.jar))))
  - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
- - spellwright (composite(folder(/home/user/spellwright/neoforge/build/classes/java/main), folder(/home/user/spellwright/neoforge/build/resources/main)))
+ - wandwright (composite(folder(/home/user/wandwright/neoforge/build/classes/java/main), folder(/home/user/wandwright/neoforge/build/resources/main)))
 [19Dec2026 17:36:06.751] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Built game content classloader in 24ms
 [19Dec2026 17:36:08.461] [pool-6-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
 [19Dec2026 17:36:08.723] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 316 Datafixer optimizations took 516 milliseconds
@@ -90,7 +90,7 @@ Caused by: java.net.UnknownHostException: discovery.minecraftservices.com
 [19Dec2026 17:36:14.077] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
 [19Dec2026 17:36:14.082] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
 [19Dec2026 17:36:14.746] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.VersionChecker/]: No mods enabled for version check
-[19Dec2026 17:36:14.903] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/spellwright, mod/neoforge
+[19Dec2026 17:36:14.903] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/wandwright, mod/neoforge
 [19Dec2026 17:36:15.461] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
 [19Dec2026 17:36:15.469] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
 [19Dec2026 17:36:15.692] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
@@ -168,28 +168,28 @@ java.lang.IllegalStateException: Failed to open OpenAL device
 [19Dec2026 17:36:55.169] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Rcon: The difficulty has been set to Easy]
 [19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Rcon: Applied 1 effect(s) to Dev]
 [19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Rcon: Revoked 1931 advancements from Dev]
-[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:archmage
-[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:arcane_table
-[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:echo
-[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/wildfire
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/steam_burst
-[19Dec2026 17:36:55.171] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement spellwright:archmage but I don't know what that is
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/conduct
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/shatter
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/wildfire
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:echo
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/conduct
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/steam_burst
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:chemist
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:reaction/thermal_shock
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:first_spell
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:archmage
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:arcane_table
-[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement spellwright:root
-[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement spellwright:chemist but I don't know what that is
-[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement spellwright:reaction/thermal_shock but I don't know what that is
-[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement spellwright:first_spell but I don't know what that is
-[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement spellwright:reaction/shatter but I don't know what that is
+[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:archmage
+[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:arcane_table
+[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:echo
+[19Dec2026 17:36:55.170] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/wildfire
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/steam_burst
+[19Dec2026 17:36:55.171] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement wandwright:archmage but I don't know what that is
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/conduct
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/shatter
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/wildfire
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:echo
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/conduct
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/steam_burst
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:chemist
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:reaction/thermal_shock
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:first_spell
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:archmage
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:arcane_table
+[19Dec2026 17:36:55.171] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Forgot about advancement wandwright:root
+[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement wandwright:chemist but I don't know what that is
+[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement wandwright:reaction/thermal_shock but I don't know what that is
+[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement wandwright:first_spell but I don't know what that is
+[19Dec2026 17:36:55.172] [Render thread/WARN] [net.minecraft.advancements.AdvancementTree/]: Told to remove advancement wandwright:reaction/shatter but I don't know what that is
 [19Dec2026 17:36:55.172] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
 [19Dec2026 17:36:56.206] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Rcon: Summoned new A]
 [19Dec2026 17:36:56.208] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Rcon: Summoned new B]

@@ -54,7 +54,7 @@
 	- java 25
 	- minecraft 26.4.1
 	- mixinextras 0.5.5
-	- spellwright 1.0.0
+	- wandwright 1.0.0
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-api-v3/4.0.19+766e951b6b/59d02f3d9aa990f4a343e0f0cf5dead8d5501995/fabric-loot-api-v3-4.0.19+766e951b6b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-advancement-api-v1/1.0.11+766e951b6b/9865a7387eb4feccec0a7365cea05054c674051d/fabric-advancement-api-v1-1.0.11+766e951b6b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-interaction-v0/5.3.23+766e951b6b/884f16fcf28a19d6e37a815e7c711563e0868402/fabric-events-interaction-v0-5.3.23+766e951b6b.jar to classpath.
@@ -72,7 +72,7 @@
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/4.0.5+327018c56b/72a0d63afff3458c4d50c3b11cc7d559ce6ec411/fabric-command-api-v2-4.0.5+327018c56b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-creative-tab-api-v1/5.0.32+766e951b6b/4d4a4cf79aa925f3ecdeec57285141e11942c134/fabric-creative-tab-api-v1-5.0.32+766e951b6b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-biome-api-v1/20.2.10+2519ef366b/6b86dac788d288b93f91d1acdd70cf050ed5acbf/fabric-biome-api-v1-20.2.10+2519ef366b.jar to classpath.
-[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/spellwright/fabric/build/resources/main to classpath.
+[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/wandwright/fabric/build/resources/main to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-game-rule-api-v1/5.0.4+a28767016b/f9c45a03b121479bacac7b9a6ca1e85cea7f3089/fabric-game-rule-api-v1-5.0.4+a28767016b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-generation-api-v1/28.0.16+a28767016b/d84ece73465aa158260afd28ded7b25efb35c105/fabric-data-generation-api-v1-28.0.16+a28767016b.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-recipe-api-v1/10.0.25+766e951b6b/e7fb5a78aac246b7f62f14154e69af911198c6ee/fabric-recipe-api-v1-10.0.25+766e951b6b.jar to classpath.
@@ -106,8 +106,8 @@
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.registry.sync.FabricRegistryInit for mod fabric-registry-sync-v0 (key main)
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.tag.TagInit for mod fabric-tag-api-v1 (key main)
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.biome.modification.data.BiomeModifiersImpl for mod fabric-biome-api-v1 (key main)
-[17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer com.mohgworks.spellwright.fabric.SpellwrightFabricClient for mod spellwright (key client)
-[17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer com.mohgworks.spellwright.fabric.SpellwrightFabric for mod spellwright (key main)
+[17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer com.mohgworks.wandwright.fabric.WandwrightFabricClient for mod wandwright (key client)
+[17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer com.mohgworks.wandwright.fabric.WandwrightFabric for mod wandwright (key main)
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.recipe.ingredient.client.CustomIngredientSyncClient for mod fabric-recipe-api-v1 (key client)
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.recipe.sync.client.RecipeSyncImplClient for mod fabric-recipe-api-v1 (key client)
 [17:40:19] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.recipe.ingredient.CustomIngredientInit for mod fabric-recipe-api-v1 (key main)
@@ -175,9 +175,9 @@
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Mixin config fabric-api-lookup-api-v1.mixins.json does not specify "minVersion" or "requiredFeatures" property
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Mixin config fabric-entity-events-v1.mixins.json does not specify "minVersion" or "requiredFeatures" property
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Mixin config fabric-block-getter-api-v2.mixins.json does not specify "minVersion" or "requiredFeatures" property
-[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/spellwright/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-11758013b2/26.4.1/minecraft-merged-11758013b2-26.4.1.jar to classpath.
-[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/spellwright/fabric/build/classes/java/main to classpath.
-[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/spellwright/fabric/build/resources/main to classpath.
+[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/wandwright/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-11758013b2/26.4.1/minecraft-merged-11758013b2-26.4.1.jar to classpath.
+[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/wandwright/fabric/build/classes/java/main to classpath.
+[17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /home/user/wandwright/fabric/build/resources/main to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.169.5+26.4.1/593ef52db83c79b428c8a14de4cfa5af4eb0f8d8/fabric-api-0.169.5+26.4.1.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar to classpath.
 [17:40:19] [main/DEBUG] (FabricLoader/Knot) Adding /root/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar to classpath.
@@ -298,7 +298,7 @@
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-command-api-v2.mixins.json
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-creative-tab-api-v1.mixins.json
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-biome-api-v1.mixins.json
-[17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config spellwright.mixins.json
+[17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config wandwright.mixins.json
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-game-rule-api-v1.mixins.json
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-data-generation-api-v1.mixins.json
 [17:40:19] [main/DEBUG] (FabricLoader/Mixin) Selecting config fabric-recipe-api-v1.mixins.json
@@ -335,7 +335,7 @@
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-command-api-v2.mixins.json (7)
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-creative-tab-api-v1.mixins.json (3)
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-biome-api-v1.mixins.json (9)
-[17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing spellwright.mixins.json (2)
+[17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing wandwright.mixins.json (2)
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-game-rule-api-v1.mixins.json (5)
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-data-generation-api-v1.mixins.json (23)
 [17:40:20] [main/DEBUG] (FabricLoader/Mixin) Preparing fabric-recipe-api-v1.mixins.json (8)
@@ -670,7 +670,7 @@
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing EntityMixin from fabric-debug-api-v1.mixins.json into net.minecraft.world.entity.Entity
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing fluid.EntityAccessor from fabric-block-api-v1.mixins.json into net.minecraft.world.entity.Entity
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing fluid.EntityMixin from fabric-block-api-v1.mixins.json into net.minecraft.world.entity.Entity
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing EntityMixin from spellwright.mixins.json into net.minecraft.world.entity.Entity
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing EntityMixin from wandwright.mixins.json into net.minecraft.world.entity.Entity
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing EntityMixin from fabric-particles-v1.mixins.json into net.minecraft.world.entity.Entity
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing AttachmentTargetsMixin from fabric-data-attachment-api-v1.mixins.json into net.minecraft.world.entity.Entity
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing EntityMixin from fabric-data-attachment-api-v1.mixins.json into net.minecraft.world.entity.Entity
@@ -684,7 +684,7 @@
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-block-api-v1.mixins.json:fluid.EntityMixin from mod fabric-block-api-v1->@Inject::onEnterFluidCustom(Lnet/minecraft/core/Holder;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-block-api-v1.mixins.json:fluid.EntityMixin from mod fabric-block-api-v1->@Inject::onEnterFluidCustom(Lnet/minecraft/core/Holder;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-block-api-v1.mixins.json:fluid.EntityMixin from mod fabric-block-api-v1->@Inject::onEnterFluidCustom(Lnet/minecraft/core/Holder;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:EntityMixin from mod spellwright->@Inject::spellwright$silenced(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:EntityMixin from mod wandwright->@Inject::wandwright$silenced(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-data-attachment-api-v1.mixins.json:EntityMixin from mod fabric-data-attachment-api-v1->@Inject::readEntityAttachments(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-data-attachment-api-v1.mixins.json:EntityMixin from mod fabric-data-attachment-api-v1->@Inject::readEntityAttachments(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-data-attachment-api-v1.mixins.json:EntityMixin from mod fabric-data-attachment-api-v1->@Inject::readEntityAttachments(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
@@ -720,18 +720,18 @@
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-entity-events-v1.mixins.json:ServerPlayerMixin from mod fabric-entity-events-v1->@Inject::onCopyFrom(Lnet/minecraft/server/level/ServerPlayer;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-entity-events-v1.mixins.json:ServerPlayerMixin from mod fabric-entity-events-v1->@Inject::onCopyFrom(Lnet/minecraft/server/level/ServerPlayer;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing PlayerMixin from fabric-events-interaction-v0.mixins.json into net.minecraft.world.entity.player.Player
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing PlayerMixin from spellwright.mixins.json into net.minecraft.world.entity.player.Player
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing PlayerMixin from wandwright.mixins.json into net.minecraft.world.entity.player.Player
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing PlayerMixin from fabric-entity-events-v1.mixins.json into net.minecraft.world.entity.player.Player
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-events-interaction-v0.mixins.json:PlayerMixin from mod fabric-events-interaction-v0->@Inject::onPlayerInteractEntity(Lnet/minecraft/world/entity/Entity;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[17:40:21] [main/DEBUG] (FabricLoader/Mixin) spellwright.mixins.json:PlayerMixin from mod spellwright->@Inject::spellwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$saveMana(Lnet/minecraft/world/level/storage/ValueOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$loadMana(Lnet/minecraft/world/level/storage/ValueInput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[17:40:21] [main/DEBUG] (FabricLoader/Mixin) wandwright.mixins.json:PlayerMixin from mod wandwright->@Inject::wandwright$tick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-entity-events-v1.mixins.json:PlayerMixin from mod fabric-entity-events-v1->@Inject::onStartSleepInBed(Lnet/minecraft/world/level/block/AbstractBedBlock;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/attribute/BedRule;Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) fabric-entity-events-v1.mixins.json:PlayerMixin from mod fabric-entity-events-v1->@Inject::onIsSleepingLongEnough(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
 [17:40:21] [main/DEBUG] (FabricLoader/Mixin) Mixing LivingEntityMixin from fabric-block-api-v1.mixins.json into net.minecraft.world.entity.LivingEntity
@@ -1251,15 +1251,15 @@ com.mojang.authlib.exceptions.MinecraftClientException: Services are unavailable
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
-[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Starting internal pack sorting with: [fabric-convention-tags-v2, fabric-gametest-api-v1, spellwright]
+[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Starting internal pack sorting with: [fabric-convention-tags-v2, fabric-gametest-api-v1, wandwright]
 [17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Removed all internal packs, result: []
 [17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Final sorting result: []
-[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Starting internal pack sorting with: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, spellwright]
+[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Starting internal pack sorting with: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, wandwright]
 [17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Removed all internal packs, result: [vanilla]
 [17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] cur @ vanilla, auto-enabled fabric-convention-tags-v2, currently enabled: [vanilla, fabric-convention-tags-v2]
 [17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] cur @ vanilla, auto-enabled fabric-gametest-api-v1, currently enabled: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1]
-[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] cur @ vanilla, auto-enabled spellwright, currently enabled: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, spellwright]
-[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Final sorting result: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, spellwright]
+[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] cur @ vanilla, auto-enabled wandwright, currently enabled: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, wandwright]
+[17:40:26] [main/DEBUG] (net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil) [Fabric] Final sorting result: [vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1, wandwright]
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) Mixing MultiPackResourceManagerMixin from fabric-resource-loader-v1.mixins.json into net.minecraft.server.packs.resources.MultiPackResourceManager
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) fabric-resource-loader-v1.mixins.json:MultiPackResourceManagerMixin from mod fabric-resource-loader-v1->@Inject::init(Lnet/minecraft/server/packs/PackType;Ljava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
 [17:40:26] [main/DEBUG] (FabricLoader/Mixin) fabric-resource-loader-v1.mixins.json:MultiPackResourceManagerMixin from mod fabric-resource-loader-v1->@Inject::init(Lnet/minecraft/server/packs/PackType;Ljava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
@@ -1673,7 +1673,7 @@ com.mojang.authlib.exceptions.MinecraftClientException: Services are unavailable
 [17:40:53] [Netty Epoll IO #1/DEBUG] (fabric-networking-api-v1) Received accepted channels from the client for play phase
 [17:40:53] [Netty Epoll IO #1/DEBUG] (ServerConfigurationNetworkAddon for Dev) Handling inbound packet from channel with name "fabric:custom_ingredient_sync"
 [17:40:53] [Netty Epoll IO #1/DEBUG] (ServerConfigurationNetworkAddon for Dev) Handling inbound packet from channel with name "fabric:accepted_attachments_v1"
-[17:40:54] [Server thread/DEBUG] (SynchronizeRegistriesTaskMixin) Synchronizing registries with common known packs: [minecraft:core:26.4.1, vanilla:fabric-convention-tags-v2:4.12.5+333dd3436b, vanilla:spellwright:1.0.0, vanilla:fabric-gametest-api-v1:4.0.55+24b2efa96b]
+[17:40:54] [Server thread/DEBUG] (SynchronizeRegistriesTaskMixin) Synchronizing registries with common known packs: [minecraft:core:26.4.1, vanilla:fabric-convention-tags-v2:4.12.5+333dd3436b, vanilla:wandwright:1.0.0, vanilla:fabric-gametest-api-v1:4.0.55+24b2efa96b]
 [17:40:54] [Server thread/DEBUG] (FabricLoader/Mixin) Mixing ValueInputMixin from fabric-serialization-api-v1.mixins.json into net.minecraft.world.level.storage.ValueInput
 [17:40:54] [Server thread/DEBUG] (FabricLoader/Mixin) Mixing TagValueInputMixin from fabric-serialization-api-v1.mixins.json into net.minecraft.world.level.storage.TagValueInput
 [17:40:54] [Worker-Main-2/DEBUG] (FabricLoader/Mixin) Mixing SerializableChunkDataMixin from fabric-registry-sync-v0.mixins.json into net.minecraft.world.level.chunk.storage.SerializableChunkData
@@ -1739,8 +1739,8 @@ com.mojang.authlib.exceptions.MinecraftClientException: Services are unavailable
 [17:41:09] [RCON Listener #1/INFO] (net.minecraft.server.rcon.thread.GenericThread) Thread RCON Client /127.0.0.1 started
 [17:41:09] [Server thread/INFO] (net.minecraft.server.MinecraftServer) System chat: [Rcon: Replaced 1 slot(s) on Dev with [Archmage Wand]]
 [17:41:09] [RCON Client /127.0.0.1 #6/INFO] (net.minecraft.server.rcon.thread.RconClient) Thread RCON Client /127.0.0.1 shutting down
-[17:41:12] [Netty Epoll IO #1/DEBUG] (ServerPlayNetworkAddon for Dev) Handling inbound packet from channel with name "spellwright:cycle_spell"
-[17:41:12] [Server thread/DEBUG] (ServerPlayNetworkAddon for Dev) Handling inbound packet from channel with name "spellwright:cycle_spell"
+[17:41:12] [Netty Epoll IO #1/DEBUG] (ServerPlayNetworkAddon for Dev) Handling inbound packet from channel with name "wandwright:cycle_spell"
+[17:41:12] [Server thread/DEBUG] (ServerPlayNetworkAddon for Dev) Handling inbound packet from channel with name "wandwright:cycle_spell"
 [17:41:13] [Server thread/INFO] (net.minecraft.server.MinecraftServer) System chat: Dev has made the advancement [Thermal Shock]
 [17:41:15] [RCON Listener #1/INFO] (net.minecraft.server.rcon.thread.GenericThread) Thread RCON Client /127.0.0.1 started
 [17:41:15] [RCON Client /127.0.0.1 #7/INFO] (net.minecraft.server.rcon.thread.RconClient) Thread RCON Client /127.0.0.1 shutting down

@@ -1,7 +1,7 @@
 import sys,math; sys.path.insert(0, __import__('os').path.dirname(__file__))
 from px import *
 from PIL import Image, ImageDraw, ImageFont
-OUT='/mnt/project-files/designs/spellwright/'
+OUT='/mnt/project-files/designs/wandwright/'
 WAND=[
 "................",
 "...........oo...",

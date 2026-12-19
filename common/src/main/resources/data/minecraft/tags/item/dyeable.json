@@ -1,8 +1,8 @@
 {
   "values": [
-    "spellwright:mage_hood",
-    "spellwright:mage_robe",
-    "spellwright:mage_leggings",
-    "spellwright:mage_boots"
+    "wandwright:mage_hood",
+    "wandwright:mage_robe",
+    "wandwright:mage_leggings",
+    "wandwright:mage_boots"
   ]
 }

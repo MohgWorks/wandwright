@@ -178,8 +178,8 @@ key_key.debug.networkCharts:key.keyboard.3
 key_key.debug.lightmapTexture:key.keyboard.4
 key_key.debug.improvedTransparency:key.keyboard.x
 key_key.debug.environmentAttributeOptions:key.keyboard.5
-key_key.spellwright.next_spell:key.keyboard.v
-key_key.spellwright.previous_spell:key.keyboard.unknown
+key_key.wandwright.next_spell:key.keyboard.v
+key_key.wandwright.previous_spell:key.keyboard.unknown
 soundCategory_master:1.0
 soundCategory_music:1.0
 soundCategory_record:1.0

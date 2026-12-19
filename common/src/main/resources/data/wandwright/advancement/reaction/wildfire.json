@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "wandwright:verdant_orb"
+    },
+    "title": {
+      "translate": "advancements.wandwright.reaction.wildfire.title"
+    },
+    "description": {
+      "translate": "advancements.wandwright.reaction.wildfire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wandwright:first_spell"
+}

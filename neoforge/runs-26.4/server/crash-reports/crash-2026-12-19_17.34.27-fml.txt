@@ -42,14 +42,14 @@ Details:
 	Mod issues URL: <No issues URL found>
 	Exception message: java.lang.IllegalStateException: Identified an attempt to add synced data to a foreign entity: this is highly discouraged.
 Entity class: net.minecraft.world.entity.player.Player
-Mixins into entity class: com.mohgworks.spellwright.mixin.PlayerMixin
+Mixins into entity class: com.mohgworks.wandwright.mixin.PlayerMixin
 Modders should use syncable data attachments instead, as they do not suffer from potential ID mismatches.
 Please refer to the data attachments documentation available at https://docs.neoforged.net/docs/datastorage/attachments.
 This message will only be printed once per class
 Stacktrace:
 	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.common.CommonHooks.verifyEntityDataAccessorRegistration(CommonHooks.java:1689) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
 	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.syncher.SynchedEntityData.defineId(SynchedEntityData.java:32) ~[minecraft-patched-26.4.1.0-beta.jar:?] {}
-	at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.player.Player.<clinit>(Player.java:144) ~[minecraft-patched-26.4.1.0-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:spellwright.mixins.json:PlayerMixin from mod spellwright]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.player.Player.<clinit>(Player.java:144) ~[minecraft-patched-26.4.1.0-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:wandwright.mixins.json:PlayerMixin from mod wandwright]}
 	at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.ai.attributes.DefaultAttributes.<clinit>(DefaultAttributes.java:155) ~[minecraft-patched-26.4.1.0-beta.jar:?] {}
 	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:196) ~[?:?] {}
 	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
@@ -122,7 +122,7 @@ Details:
 	Mod List: 
 		minecraft-patched-26.4.1.0-beta.jar               |Minecraft                     |minecraft                     |26.4.1              |Manifest: NOSIGNATURE
 		neoforge-26.4.1.0-beta-universal.jar              |NeoForge                      |neoforge                      |26.4.1.0-beta       |Manifest: NOSIGNATURE
-		main                                              |Spellwright                   |spellwright                   |1.0.0               |Manifest: NOSIGNATURE
+		main                                              |Wandwright                   |wandwright                   |1.0.0               |Manifest: NOSIGNATURE
 	Crash Report UUID: 7c42a1f5-af1d-4098-8e5e-da13b5363cf2
 	FML: 13.0.0
 	NeoForge: 26.4.1.0-beta
