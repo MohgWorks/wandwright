@@ -1,0 +1,128 @@
+---- Minecraft Crash Report ----
+// I just don't know what went wrong :(
+
+Time: 2026-12-19 17:34:27
+Description: Mod loading failures have occurred; consult the issue messages for more details
+
+net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: main
+Stacktrace:
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.common.CommonHooks.verifyEntityDataAccessorRegistration(CommonHooks.java:1689) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+-- Mod loading issue --
+Details:
+	Caused by 0: java.lang.ExceptionInInitializerError
+		at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.ai.attributes.DefaultAttributes.<clinit>(DefaultAttributes.java:155) ~[minecraft-patched-26.4.1.0-beta.jar:?] {}
+		at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:196) ~[?:?] {}
+		at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
+		at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939) ~[?:?] {}
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570) ~[?:?] {}
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560) ~[?:?] {}
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[?:?] {}
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265) ~[?:?] {}
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723) ~[?:?] {}
+		at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent.<init>(EntityAttributeModificationEvent.java:40) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+		at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.common.CommonHooks.modifyAttributes(CommonHooks.java:1108) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+		at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.registries.RegistryManager.postRegisterEvents(RegistryManager.java:200) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+		at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+		at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1825) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?] {}
+		at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?] {}
+		at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?] {}
+
+	Mod file: <No mod information provided>
+	Failure message: An uncaught parallel processing error has occurred.
+		java.lang.ExceptionInInitializerError: null
+	Mod version: <No mod information provided>
+	Mod issues URL: <No issues URL found>
+	Exception message: java.lang.IllegalStateException: Identified an attempt to add synced data to a foreign entity: this is highly discouraged.
+Entity class: net.minecraft.world.entity.player.Player
+Mixins into entity class: com.mohgworks.spellwright.mixin.PlayerMixin
+Modders should use syncable data attachments instead, as they do not suffer from potential ID mismatches.
+Please refer to the data attachments documentation available at https://docs.neoforged.net/docs/datastorage/attachments.
+This message will only be printed once per class
+Stacktrace:
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.common.CommonHooks.verifyEntityDataAccessorRegistration(CommonHooks.java:1689) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.syncher.SynchedEntityData.defineId(SynchedEntityData.java:32) ~[minecraft-patched-26.4.1.0-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.player.Player.<clinit>(Player.java:144) ~[minecraft-patched-26.4.1.0-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:spellwright.mixins.json:PlayerMixin from mod spellwright]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.world.entity.ai.attributes.DefaultAttributes.<clinit>(DefaultAttributes.java:155) ~[minecraft-patched-26.4.1.0-beta.jar:?] {}
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:196) ~[?:?] {}
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?] {}
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560) ~[?:?] {}
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[?:?] {}
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265) ~[?:?] {}
+	at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723) ~[?:?] {}
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent.<init>(EntityAttributeModificationEvent.java:40) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.common.CommonHooks.modifyAttributes(CommonHooks.java:1108) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.registries.RegistryManager.postRegisterEvents(RegistryManager.java:200) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+	at TRANSFORMER/neoforge@26.4.1.0-beta/net.neoforged.neoforge.internal.CommonModLoader.lambda$begin$0(CommonModLoader.java:54) ~[neoforge-26.4.1.0-beta-universal.jar:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1825) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?] {}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 26.4.1
+	Minecraft Version ID: 26.4.1
+	Operating System: Linux (amd64) version 6.18.44-fc-v3140
+	Java Version: 25.0.5.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 141947224 bytes (135 MiB) / 385875968 bytes (368 MiB) up to 3586129920 bytes (3420 MiB)
+	Memory (heap): init: 214MiB, used: 230MiB, committed: 368MiB, max: 3420MiB
+	Memory (non-heap): init: 007MiB, used: 115MiB, committed: 117MiB, max: 000MiB
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Xeon(R) Processor @ 2.10GHz
+	Identifier: Intel64 Family 6 Model 207 Stepping 2
+	Microarchitecture: unknown
+	Frequency (GHz): 2.10
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 4
+	Virtual memory max (MiB): 8043.52
+	Virtual memory used (MiB): 1561.23
+	Swap memory total (MiB): 0.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 58099.01, total: 258019.61
+	Space in storage for workdir (MiB): available: 58099.01, total: 258019.61
+	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 6.18.44-fc-v3140
+	Process Elevated: true
+	Process Loads: Uptime: 8s, user: 18s (228.68%), kernel: 1s (10.87%), total: 19s (239.55%)
+	Process Virtual Size (MiB): 6990.93
+	Process Resident Size (MiB): 600.57
+	Process Resident Private Size (MiB): 574.60
+	JVM Flags: 2 total; -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+	Debug Flags: 0 total; 
+	Class Processors: 
+		04.31%: neoforge:access_transformer
+		00.00%: neoforge:neoforge_dev_dist_cleaner
+		00.00%: neoforge:mixin_frame_context
+		00.00%: neoforge:computing_frames (marker)
+		00.00%: neoforge:runtime_enum_extender
+		00.12%: neoforge:mixin
+		00.00%: neoforge:simple_processors_default (marker)
+		00.02%: neoforge.coremods:field_to_getter.net.minecraft.world.entity.entity
+		00.02%: neoforge.coremods:field_to_getter.net.minecraft.world.level.biome.biome
+		00.02%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.entity.blockentity
+		00.02%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.flowerpotblock
+		00.02%: neoforge.coremods:field_to_getter.net.minecraft.world.level.levelgen.structure.structure
+		00.38%: neoforge.coremods:method_redirector
+	Mod List: 
+		minecraft-patched-26.4.1.0-beta.jar               |Minecraft                     |minecraft                     |26.4.1              |Manifest: NOSIGNATURE
+		neoforge-26.4.1.0-beta-universal.jar              |NeoForge                      |neoforge                      |26.4.1.0-beta       |Manifest: NOSIGNATURE
+		main                                              |Spellwright                   |spellwright                   |1.0.0               |Manifest: NOSIGNATURE
+	Crash Report UUID: 7c42a1f5-af1d-4098-8e5e-da13b5363cf2
+	FML: 13.0.0
+	NeoForge: 26.4.1.0-beta

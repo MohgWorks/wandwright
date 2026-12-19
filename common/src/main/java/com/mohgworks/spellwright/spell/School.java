@@ -7,7 +7,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** The six schools. Each of the first four leaves a mark that reactions read. */
 public enum School {
@@ -39,6 +39,6 @@ public enum School {
     }
 
     public DustParticleOptions dust(float scale) {
-        return new DustParticleOptions(color, scale);
+        return new DustParticleOptions(new org.joml.Vector3f(((color >> 16) & 255) / 255F, ((color >> 8) & 255) / 255F, (color & 255) / 255F), scale);
     }
 }

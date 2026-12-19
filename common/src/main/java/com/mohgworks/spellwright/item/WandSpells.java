@@ -9,20 +9,20 @@ import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 /** The spells written into a wand, and which one is selected. */
-public record WandSpells(List<Identifier> spells, int selected) {
+public record WandSpells(List<ResourceLocation> spells, int selected) {
     public static final WandSpells EMPTY = new WandSpells(List.of(), 0);
 
     public static final Codec<WandSpells> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Identifier.CODEC.listOf().fieldOf("spells").forGetter(WandSpells::spells),
+            ResourceLocation.CODEC.listOf().fieldOf("spells").forGetter(WandSpells::spells),
             Codec.INT.optionalFieldOf("selected", 0).forGetter(WandSpells::selected)
     ).apply(i, WandSpells::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, WandSpells> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), WandSpells::spells,
+            ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), WandSpells::spells,
             ByteBufCodecs.VAR_INT, WandSpells::selected,
             WandSpells::new);
 
@@ -40,14 +40,14 @@ public record WandSpells(List<Identifier> spells, int selected) {
     }
 
     public WandSpells add(Spell spell) {
-        List<Identifier> list = new ArrayList<>(spells);
+        List<ResourceLocation> list = new ArrayList<>(spells);
         list.add(spell.id());
         return new WandSpells(list, list.size() - 1);
     }
 
     public WandSpells removeSelected() {
         if (spells.isEmpty()) return this;
-        List<Identifier> list = new ArrayList<>(spells);
+        List<ResourceLocation> list = new ArrayList<>(spells);
         list.remove(selected);
         return new WandSpells(list, selected);
     }

@@ -2,11 +2,11 @@ package com.mohgworks.spellwright.spell;
 
 import com.mohgworks.spellwright.Spellwright;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * One spell. {@code reagent} is the item the Arcane Table needs to write its page
@@ -21,7 +21,7 @@ public record Spell(String name, School school, Tier tier, int mana, int cooldow
         boolean cast(ServerLevel level, ServerPlayer caster);
     }
 
-    public Identifier id() {
+    public ResourceLocation id() {
         return Spellwright.id(name);
     }
 
@@ -33,7 +33,7 @@ public record Spell(String name, School school, Tier tier, int mana, int cooldow
         return Component.translatable("spell.spellwright." + name + ".desc");
     }
 
-    public Identifier icon() {
+    public ResourceLocation icon() {
         return Spellwright.id("textures/gui/spell/" + name + ".png");
     }
 }

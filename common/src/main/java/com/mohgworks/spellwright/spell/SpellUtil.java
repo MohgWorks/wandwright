@@ -21,7 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Targeting, damage and effect helpers shared by every spell. */
 public final class SpellUtil {
@@ -48,7 +48,7 @@ public final class SpellUtil {
     public static List<LivingEntity> enemiesAround(ServerPlayer caster, Vec3 center, double radius) {
         AABB box = new AABB(center, center).inflate(radius);
         List<LivingEntity> out = new ArrayList<>();
-        for (LivingEntity e : caster.level().getEntitiesOfClass(LivingEntity.class, box, e -> canHit(caster, e))) {
+        for (LivingEntity e : caster.serverLevel().getEntitiesOfClass(LivingEntity.class, box, e -> canHit(caster, e))) {
             if (e.distanceToSqr(center) <= radius * radius) out.add(e);
         }
         return out;
@@ -66,7 +66,7 @@ public final class SpellUtil {
         float bonus = Reactions.react(caster, target, school);
         float total = damage + bonus;
         if (total > 0) {
-            target.hurtServer(caster.level(), source(caster, direct), total);
+            target.hurt(source(caster, direct), total);
         }
     }
 
@@ -74,7 +74,7 @@ public final class SpellUtil {
     public static HitResult look(ServerPlayer caster, double range, boolean friendly) {
         Vec3 from = caster.getEyePosition();
         Vec3 to = from.add(caster.getLookAngle().scale(range));
-        BlockHitResult block = caster.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster));
+        BlockHitResult block = caster.serverLevel().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster));
         Vec3 end = block.getType() == HitResult.Type.MISS ? to : block.getLocation();
         AABB box = new AABB(from, end).inflate(1.0);
         EntityHitResult entity = ProjectileUtil.getEntityHitResult(caster, from, end, box,

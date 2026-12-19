@@ -10,16 +10,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** A spell projectile: flies straight, shows its school's orb, and runs the spell's impact when it hits. */
 public class SpellBolt extends ThrowableItemProjectile {
@@ -38,7 +37,8 @@ public class SpellBolt extends ThrowableItemProjectile {
     }
 
     private SpellBolt(ServerPlayer caster, Level level, String spell, School school) {
-        super(ModEntities.SPELL_BOLT, caster, level, new ItemStack(ModItems.ORBS.get(school)));
+        super(ModEntities.SPELL_BOLT, caster, level);
+        this.setItem(new ItemStack(ModItems.ORBS.get(school)));
         this.spell = spell;
         this.school = school;
     }
@@ -47,7 +47,7 @@ public class SpellBolt extends ThrowableItemProjectile {
         SpellBolt bolt = new SpellBolt(caster, level, spell, school);
         bolt.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, speed, 0.3F);
         level.addFreshEntity(bolt);
-        SpellUtil.sound(level, caster.position(), school == School.EMBER ? SoundEvents.BLAZE_SHOOT.value() : SoundEvents.ILLUSIONER_CAST_SPELL, 0.6F, 1.4F);
+        SpellUtil.sound(level, caster.position(), school == School.EMBER ? SoundEvents.BLAZE_SHOOT : SoundEvents.ILLUSIONER_CAST_SPELL, 0.6F, 1.4F);
         return true;
     }
 
@@ -90,18 +90,18 @@ public class SpellBolt extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putString("spell", spell);
-        output.putString("school", school.name());
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putString("spell", spell);
+        tag.putString("school", school.name());
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        spell = input.getStringOr("spell", "");
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        spell = tag.getString("spell");
         try {
-            school = School.valueOf(input.getStringOr("school", "EMBER"));
+            school = School.valueOf(tag.getString("school"));
         } catch (IllegalArgumentException e) {
             school = School.EMBER;
         }

@@ -4,6 +4,7 @@ import com.mohgworks.spellwright.SpellwrightConfig;
 import com.mohgworks.spellwright.effect.ModEffects;
 import com.mohgworks.spellwright.mana.Mana;
 import com.mohgworks.spellwright.mana.ManaHolder;
+import com.mohgworks.spellwright.mana.SpellCooldowns;
 import com.mohgworks.spellwright.net.ManaPayload;
 import com.mohgworks.spellwright.spell.School;
 import com.mohgworks.spellwright.spell.Spells;
@@ -16,9 +17,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.portal.TeleportTransition;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,6 +35,8 @@ public abstract class PlayerMixin extends LivingEntity implements ManaHolder {
     private int spellwright$lastSent = -1;
 
     @Unique
+    private final SpellCooldowns spellwright$cooldowns = new SpellCooldowns();
+    @Unique
     private int spellwright$regenDelay;
     @Unique
     private int spellwright$recallTicks;
@@ -48,17 +50,18 @@ public abstract class PlayerMixin extends LivingEntity implements ManaHolder {
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void spellwright$saveMana(ValueOutput output, CallbackInfo ci) {
-        output.putFloat("spellwright_mana", spellwright$getMana());
+    private void spellwright$saveMana(CompoundTag tag, CallbackInfo ci) {
+        tag.putFloat("spellwright_mana", spellwright$getMana());
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void spellwright$loadMana(ValueInput input, CallbackInfo ci) {
-        spellwright$setMana(input.getFloatOr("spellwright_mana", (float) SpellwrightConfig.get().baseMaxMana));
+    private void spellwright$loadMana(CompoundTag tag, CallbackInfo ci) {
+        if (tag.contains("spellwright_mana")) spellwright$setMana(tag.getFloat("spellwright_mana"));
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void spellwright$tick(CallbackInfo ci) {
+        spellwright$cooldowns.tick();
         if (!(this.level() instanceof ServerLevel level)) return;
         Player self = (Player) (Object) this;
         if (spellwright$regenDelay > 0) spellwright$regenDelay--;
@@ -85,7 +88,7 @@ public abstract class PlayerMixin extends LivingEntity implements ManaHolder {
         boolean hurt = player.getHealth() < spellwright$recallHealth;
         if (moved || hurt) {
             spellwright$recallTicks = 0;
-            player.sendOverlayMessage(Component.translatable("spellwright.recall.cancelled").withColor(0xFF6060));
+            player.displayClientMessage(Component.translatable("spellwright.recall.cancelled").withColor(0xFF6060), true);
             return;
         }
         spellwright$recallHealth = player.getHealth();
@@ -95,15 +98,19 @@ public abstract class PlayerMixin extends LivingEntity implements ManaHolder {
                     player.getZ() + Math.sin(angle) * 0.8, 4, 0.05, 0.4, 0.05, 0.1);
             return;
         }
-        TeleportTransition home = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+        DimensionTransition home = player.findRespawnPositionAndUseSpawnBlock(false, DimensionTransition.DO_NOTHING);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.05);
-        ServerPlayer moved2 = player.teleport(home);
-        if (moved2 != null) {
+        if (player.changeDimension(home) instanceof ServerPlayer moved2) {
             moved2.resetFallDistance();
             moved2.level().playSound(null, moved2.getX(), moved2.getY(), moved2.getZ(), SoundEvents.ENDERMAN_TELEPORT,
                     net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.8F);
-            moved2.sendOverlayMessage(Component.translatable("spellwright.recall.done").withColor(School.ENDER.color));
+            moved2.displayClientMessage(Component.translatable("spellwright.recall.done").withColor(School.ENDER.color), true);
         }
+    }
+
+    @Override
+    public SpellCooldowns spellwright$cooldowns() {
+        return spellwright$cooldowns;
     }
 
     @Override

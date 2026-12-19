@@ -6,9 +6,15 @@
     "LAL"
   ],
   "key": {
-    "W": "#minecraft:wool",
-    "A": "minecraft:amethyst_shard",
-    "L": "minecraft:leather"
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
   },
   "result": {
     "id": "spellwright:mage_boots",

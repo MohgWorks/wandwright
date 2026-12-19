@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -41,9 +41,9 @@ public final class Loot {
 
     private Loot() {}
 
-    public static Optional<LootPool> extraPool(ResourceKey<LootTable> table, HolderGetter.Provider registries) {
+    public static Optional<LootPool> extraPool(ResourceKey<LootTable> table, HolderLookup.Provider registries) {
         if (!SpellwrightConfig.get().lootPages) return Optional.empty();
-        Rule rule = RULES.get(table.identifier().toString());
+        Rule rule = RULES.get(table.location().toString());
         if (rule == null) return Optional.empty();
         List<String> entries = new ArrayList<>();
         int total = 0;
@@ -57,7 +57,7 @@ public final class Loot {
             total += weight;
             entries.add("""
                     {"type":"minecraft:item","name":"spellwright:spell_page","weight":%d,
-                     "modifier":{"type":"minecraft:set_components","components":{"spellwright:spell":"%s"}}}"""
+                     "functions":[{"function":"minecraft:set_components","components":{"spellwright:spell":"%s"}}]}"""
                     .formatted(weight, spell.id()));
         }
         if (entries.isEmpty()) return Optional.empty();
@@ -66,6 +66,6 @@ public final class Loot {
         if (empty > 0) entries.add("{\"type\":\"minecraft:empty\",\"weight\":%d}".formatted(empty));
         String json = "{\"rolls\":1,\"entries\":[" + String.join(",", entries) + "]}";
         return LootPool.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), JsonParser.parseString(json))
-                .resultOrPartial(error -> Spellwright.LOGGER.error("[Spellwright] Could not build the loot pool for {}: {}", table.identifier(), error));
+                .resultOrPartial(error -> Spellwright.LOGGER.error("[Spellwright] Could not build the loot pool for {}: {}", table.location(), error));
     }
 }

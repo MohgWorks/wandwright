@@ -11,11 +11,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /** "Next spell" (default V; hold sneak to go back). */
 public final class Keys {
-    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Spellwright.id("controls"));
+    public static final String CATEGORY = "key.categories.spellwright";
     public static final KeyMapping NEXT_SPELL = new KeyMapping("key.spellwright.next_spell",
-            InputConstants.Type.KEYBOARD, InputConstants.KEY_V, CATEGORY);
+            InputConstants.Type.KEYSYM, InputConstants.KEY_V, CATEGORY);
     public static final KeyMapping PREVIOUS_SPELL = new KeyMapping("key.spellwright.previous_spell",
-            InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
+            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     /** Set by the loader: sends a payload to the server. */
     public static Consumer<CustomPacketPayload> sender = payload -> {};

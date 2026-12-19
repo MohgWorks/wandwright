@@ -4,7 +4,6 @@ import com.mohgworks.spellwright.spell.School;
 import com.mohgworks.spellwright.spell.Spells;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,10 +11,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** An invisible area spell (Blizzard). Server-side only logic; clients only see its particles. */
 public class SpellZone extends Entity {
@@ -59,7 +57,7 @@ public class SpellZone extends Entity {
             double y = this.getY() + 0.2 + this.random.nextDouble() * 3.0;
             level.sendParticles(ParticleTypes.SNOWFLAKE, x, y, z, 1, 0, -0.05, 0, 0.02);
         }
-        if (this.tickCount % 10 == 0 && level.getEntity(owner) instanceof ServerPlayer caster && caster.level() == level) {
+        if (this.tickCount % 10 == 0 && level.getEntity(owner) instanceof ServerPlayer caster && caster.serverLevel() == level) {
             if (school == School.FROST) Spells.blizzardPulse(level, caster, this);
         }
     }
@@ -69,21 +67,21 @@ public class SpellZone extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+    public boolean hurt(DamageSource source, float damage) {
         return false;
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        owner = input.read("owner", UUIDUtil.CODEC).orElse(null);
-        radius = input.getFloatOr("radius", 4.0F);
-        duration = input.getIntOr("duration", 120);
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
+        radius = tag.contains("radius") ? tag.getFloat("radius") : 4.0F;
+        duration = tag.contains("duration") ? tag.getInt("duration") : 120;
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        if (owner != null) output.store("owner", UUIDUtil.CODEC, owner);
-        output.putFloat("radius", radius);
-        output.putInt("duration", duration);
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        if (owner != null) tag.putUUID("owner", owner);
+        tag.putFloat("radius", radius);
+        tag.putInt("duration", duration);
     }
 }

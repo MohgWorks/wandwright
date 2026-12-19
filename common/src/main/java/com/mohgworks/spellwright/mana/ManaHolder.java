@@ -12,4 +12,6 @@ public interface ManaHolder {
     int spellwright$getRecallTicks();
 
     void spellwright$startRecall(int ticks);
+
+    SpellCooldowns spellwright$cooldowns();
 }

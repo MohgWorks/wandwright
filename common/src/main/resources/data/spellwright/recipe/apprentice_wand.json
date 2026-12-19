@@ -7,8 +7,12 @@
     "S  "
   ],
   "key": {
-    "A": "minecraft:amethyst_shard",
-    "S": "minecraft:stick"
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "result": {
     "id": "spellwright:apprentice_wand",

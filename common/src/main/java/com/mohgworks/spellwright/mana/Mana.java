@@ -17,7 +17,7 @@ public final class Mana {
 
     public static int max(Player player) {
         int max = SpellwrightConfig.get().baseMaxMana;
-        for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) continue;
             RobeBonus bonus = player.getItemBySlot(slot).get(ModComponents.ROBE_BONUS);
             if (bonus != null) max += bonus.mana();
@@ -28,13 +28,17 @@ public final class Mana {
     /** Regen multiplier: 1.0 plus 10% per robe piece. */
     public static float regen(Player player) {
         float regen = 1.0F;
-        for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) continue;
             ItemStack stack = player.getItemBySlot(slot);
             RobeBonus bonus = stack.get(ModComponents.ROBE_BONUS);
             if (bonus != null) regen += bonus.regenPercent() / 100.0F;
         }
         return regen;
+    }
+
+    public static SpellCooldowns cooldowns(Player player) {
+        return ((ManaHolder) player).spellwright$cooldowns();
     }
 
     public static boolean has(Player player, int cost) {

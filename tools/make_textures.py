@@ -235,8 +235,8 @@ def main():
     for n, (g, s) in EFFECTS.items(): out(f'mob_effect/{n}.png', effect_icon(g, s))
     for n in ROBES:
         b, o = robe(n); out(f'item/{n}.png', b); out(f'item/{n}_overlay.png', o)
-    b, o = worn_robe(); out('entity/equipment/humanoid/mage.png', b); out('entity/equipment/humanoid/mage_overlay.png', o)
-    b, o = worn_leggings(); out('entity/equipment/humanoid_leggings/mage.png', b); out('entity/equipment/humanoid_leggings/mage_overlay.png', o)
+    b, o = worn_robe(); out('models/armor/mage_layer_1.png', b); out('models/armor/mage_layer_1_overlay.png', o)
+    b, o = worn_leggings(); out('models/armor/mage_layer_2.png', b); out('models/armor/mage_layer_2_overlay.png', o)
     out('gui/container/arcane_table.png', gui_panel())
     print('textures written')
 

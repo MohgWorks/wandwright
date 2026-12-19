@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_dye",
-  "dye": "#minecraft:dyes",
-  "group": "dyed_mage_robes",
-  "target": "spellwright:mage_boots",
-  "result": {
-    "id": "spellwright:mage_boots"
-  }
-}

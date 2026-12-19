@@ -18,7 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -26,8 +26,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -47,11 +46,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Every spell in the mod, in creative tab order. */
 public final class Spells {
-    private static final Map<Identifier, Spell> BY_ID = new LinkedHashMap<>();
+    private static final Map<ResourceLocation, Spell> BY_ID = new LinkedHashMap<>();
     private static final Map<String, SpellBolt.Impact> IMPACTS = new LinkedHashMap<>();
 
     // Ember
@@ -67,7 +66,7 @@ public final class Spells {
     public static final Spell BLIZZARD = add("blizzard", School.FROST, Tier.MASTER, 60, 400, () -> Items.BLUE_ICE, Spells::blizzard);
     // Storm
     public static final Spell SPARK = add("spark", School.STORM, Tier.NOVICE, 10, 20, () -> Items.COPPER_INGOT, Spells::spark);
-    public static final Spell GUST = add("gust", School.STORM, Tier.ADEPT, 20, 60, () -> Items.LIGHTNING_ROD.weathering().unaffected(), Spells::gust);
+    public static final Spell GUST = add("gust", School.STORM, Tier.ADEPT, 20, 60, () -> Items.LIGHTNING_ROD, Spells::gust);
     public static final Spell THUNDERSTRIKE = add("thunderstrike", School.STORM, Tier.MASTER, 50, 200, () -> Items.BREEZE_ROD, Spells::thunderstrike);
     // Verdant
     public static final Spell MEND = add("mend", School.VERDANT, Tier.NOVICE, 15, 100, () -> Items.BONE_MEAL, Spells::mend);
@@ -103,7 +102,7 @@ public final class Spells {
         IMPACTS.put("frost_bolt", (level, caster, bolt, hit, pos) -> {
             if (hit != null) {
                 SpellUtil.hit(caster, hit, School.FROST, 4.0F, bolt);
-                hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), caster);
+                hit.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), caster);
                 SpellUtil.addFreeze(hit, 120);
             } else {
                 freezeWater(level, BlockPos.containing(pos), 2);
@@ -131,7 +130,7 @@ public final class Spells {
         return spell;
     }
 
-    public static @Nullable Spell get(@Nullable Identifier id) {
+    public static @Nullable Spell get(@Nullable ResourceLocation id) {
         return id == null ? null : BY_ID.get(id);
     }
 
@@ -163,7 +162,7 @@ public final class Spells {
         Vec3 from = caster.position();
         Vec3 to = from.add(dir.scale(6.0));
         caster.setDeltaMovement(dir.scale(1.7));
-        caster.syncVelocity = true;
+        caster.hurtMarked = true;
         caster.resetFallDistance();
         Set<LivingEntity> burned = new HashSet<>();
         for (int i = 0; i <= 12; i++) {
@@ -186,7 +185,9 @@ public final class Spells {
             BlockState state = level.getBlockState(p);
             if (state.getFluidState().is(Fluids.WATER) && state.getFluidState().isSource() && state.is(Blocks.WATER)
                     && level.getBlockState(p.above()).isAir() && p.distSqr(center) <= radius * radius + 1) {
-                level.setBlockAndUpdate(p, Blocks.BRITTLE_ICE.defaultBlockState());
+                // Frosted ice (like Frost Walker) melts back into water by itself.
+                level.setBlockAndUpdate(p, Blocks.FROSTED_ICE.defaultBlockState());
+                level.scheduleTick(p.immutable(), Blocks.FROSTED_ICE, 60 + level.random.nextInt(60));
             }
         }
     }
@@ -230,7 +231,7 @@ public final class Spells {
     public static void blizzardPulse(ServerLevel level, ServerPlayer caster, SpellZone zone) {
         for (LivingEntity e : SpellUtil.enemiesAround(caster, zone.position().add(0, 1, 0), zone.radius())) {
             SpellUtil.hit(caster, e, School.FROST, 1.5F, zone);
-            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2), caster);
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2), caster);
             SpellUtil.addFreeze(e, 40);
         }
     }
@@ -279,7 +280,7 @@ public final class Spells {
         if (caster.getXRot() > 60.0F) {
             Vec3 v = caster.getDeltaMovement();
             caster.setDeltaMovement(v.x, 1.25, v.z);
-            caster.syncVelocity = true;
+            caster.hurtMarked = true;
             caster.resetFallDistance();
             caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false, true));
             SpellUtil.particles(level, ParticleTypes.GUST_EMITTER_SMALL, caster.position(), 1, 0, 0);
@@ -289,8 +290,7 @@ public final class Spells {
                 Vec3 to = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(eye);
                 if (to.normalize().dot(look) < 0.5) continue;
                 e.push(look.x * 2.0, 0.45, look.z * 2.0);
-                e.needsSync = true;
-                e.syncVelocity = true;
+                e.hurtMarked = true;
                 SpellUtil.hit(caster, e, School.STORM, 1.0F, null);
             }
             for (int i = 1; i <= 5; i++) {
@@ -306,9 +306,9 @@ public final class Spells {
         HitResult hit = SpellUtil.look(caster, 32.0, false);
         if (hit.getType() == HitResult.Type.MISS) return false;
         Vec3 at = hit instanceof EntityHitResult e ? e.getEntity().position() : hit.getLocation();
-        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt == null) return false;
-        bolt.snapTo(at.x, at.y, at.z);
+        bolt.moveTo(at.x, at.y, at.z);
         bolt.setVisualOnly(true);
         bolt.setCause(caster);
         level.addFreshEntity(bolt);
@@ -392,7 +392,7 @@ public final class Spells {
         ManaHolder holder = (ManaHolder) caster;
         if (holder.spellwright$getRecallTicks() > 0) return false;
         holder.spellwright$startRecall(100);
-        caster.sendOverlayMessage(Component.translatable("spellwright.recall.start").withColor(School.ENDER.color));
+        caster.displayClientMessage(Component.translatable("spellwright.recall.start").withColor(School.ENDER.color), true);
         SpellUtil.sound(level, caster.position(), SoundEvents.PORTAL_TRIGGER, 0.4F, 1.4F);
         return true;
     }
@@ -440,7 +440,7 @@ public final class Spells {
             hit.addAll(SpellUtil.enemiesAround(caster, p.subtract(0, 0.6, 0), 1.3));
         }
         for (LivingEntity e : hit) {
-            e.hurtServer(level, caster.damageSources().sonicBoom(caster), 10.0F);
+            e.hurt(caster.damageSources().sonicBoom(caster), 10.0F);
         }
         SpellUtil.sound(level, caster.position(), SoundEvents.WARDEN_SONIC_BOOM, 1.0F, 1.2F);
         Reactions.award(caster, "echo", "done");

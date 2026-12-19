@@ -1,17 +1,21 @@
 plugins {
     id 'multiloader-loader'
-    id 'net.fabricmc.fabric-loom'
+    id 'fabric-loom'
 }
 dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
-    implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
-    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    mappings(loom.officialMojangMappings())
+    modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
 }
 
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
+    }
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
     }
     runs {
         client {
@@ -47,3 +51,7 @@ sourceSets.configureEach {
         }
     }
 }
+
+// Loom's remapped jars are not plain Jar tasks, so give them the same names as the NeoForge jars.
+tasks.named('remapJar') { archiveVersion = "${version}+${release_mc_version}-fabric" }
+tasks.named('remapSourcesJar') { archiveVersion = "${version}+${release_mc_version}-fabric-sources" ; archiveClassifier = '' }

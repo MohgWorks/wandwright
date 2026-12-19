@@ -6,8 +6,12 @@
     "WAW"
   ],
   "key": {
-    "W": "#minecraft:wool",
-    "A": "minecraft:amethyst_shard"
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
   },
   "result": {
     "id": "spellwright:mage_hood",

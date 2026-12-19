@@ -45,12 +45,7 @@ public class ArcaneTableMenu extends ItemCombinerMenu {
     }
 
     public ArcaneTableMenu(int id, Inventory inventory, ContainerLevelAccess access) {
-        super(ModMenus.ARCANE_TABLE, id, inventory, access, ItemCombinerMenuSlotDefinition.create()
-                .withSlot(0, 27, 47, stack -> stack.getItem() instanceof WandItem || stack.is(Items.PAPER))
-                .withSlot(1, 76, 47, stack -> true)
-                .withSlot(2, 100, 47, stack -> true)
-                .withResultSlot(3, 145, 47)
-                .build());
+        super(ModMenus.ARCANE_TABLE, id, inventory, access);
         this.addDataSlot(cost);
         this.addDataSlot(mode);
         this.addDataSlot(error);
@@ -66,6 +61,16 @@ public class ArcaneTableMenu extends ItemCombinerMenu {
 
     public int getError() {
         return error.get();
+    }
+
+    @Override
+    protected ItemCombinerMenuSlotDefinition createInputSlotDefinitions() {
+        return ItemCombinerMenuSlotDefinition.create()
+                .withSlot(0, 27, 47, stack -> stack.getItem() instanceof WandItem || stack.is(Items.PAPER))
+                .withSlot(1, 76, 47, stack -> true)
+                .withSlot(2, 100, 47, stack -> true)
+                .withResultSlot(3, 145, 47)
+                .build();
     }
 
     @Override

@@ -12,4 +12,9 @@ public final class ClientMana {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) ((ManaHolder) mc.player).spellwright$setMana(payload.mana());
     }
+
+    public static void receiveCooldown(com.mohgworks.spellwright.net.CooldownPayload payload) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) ((ManaHolder) mc.player).spellwright$cooldowns().set(payload.spell(), payload.ticks());
+    }
 }

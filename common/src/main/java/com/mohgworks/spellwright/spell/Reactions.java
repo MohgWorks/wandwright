@@ -39,7 +39,7 @@ public final class Reactions {
 
     /** Runs the reaction (if any) and returns its bonus damage; otherwise applies the school's mark and returns 0. */
     public static float react(ServerPlayer caster, LivingEntity target, School school) {
-        ServerLevel level = caster.level();
+        ServerLevel level = caster.serverLevel();
         Vec3 pos = target.position().add(0, target.getBbHeight() * 0.5, 0);
 
         if (school == School.EMBER && target.hasEffect(ModEffects.CHILLED)) {
@@ -58,8 +58,7 @@ public final class Reactions {
                 Vec3 push = near.position().subtract(target.position()).multiply(1, 0, 1);
                 push = push.lengthSqr() < 1.0E-4 ? caster.getLookAngle().multiply(1, 0, 1) : push.normalize();
                 near.push(push.x * 0.9, 0.35, push.z * 0.9);
-                near.needsSync = true;
-                near.syncVelocity = true;
+                near.hurtMarked = true;
                 near.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40), caster);
             }
             announce(caster, Reaction.STEAM_BURST);
@@ -71,7 +70,7 @@ public final class Reactions {
             target.addEffect(new MobEffectInstance(ModEffects.STUNNED, 30), caster);
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
                     net.minecraft.world.level.block.Blocks.ICE.defaultBlockState()), pos.x, pos.y, pos.z, 30, 0.4, 0.5, 0.4, 0.2);
-            SpellUtil.sound(level, pos, SoundEvents.ICE_BALL_BREAK, 1.0F, 0.8F);
+            SpellUtil.sound(level, pos, SoundEvents.GLASS_BREAK, 1.0F, 0.8F);
             announce(caster, Reaction.SHATTER);
             return frozen ? 8.0F : 4.0F;
         }
@@ -92,7 +91,7 @@ public final class Reactions {
             for (LivingEntity near : SpellUtil.enemiesAround(caster, pos, 6.0)) {
                 if (near == target || !near.isInWaterOrRain()) continue;
                 SpellUtil.line(level, ParticleTypes.ELECTRIC_SPARK, pos, near.position().add(0, near.getBbHeight() * 0.5, 0), 0.25);
-                near.hurtServer(level, SpellUtil.source(caster, null), 4.0F);
+                near.hurt(SpellUtil.source(caster, null), 4.0F);
             }
             SpellUtil.sound(level, pos, SoundEvents.TRIDENT_THUNDER.value(), 0.6F, 1.6F);
             announce(caster, Reaction.CONDUCT);
@@ -108,7 +107,7 @@ public final class Reactions {
     }
 
     private static void announce(ServerPlayer caster, Reaction reaction) {
-        caster.sendOverlayMessage(Component.translatable("spellwright.reaction." + reaction.key()).withColor(reaction.color));
+        caster.displayClientMessage(Component.translatable("spellwright.reaction." + reaction.key()).withColor(reaction.color), true);
         award(caster, "reaction/" + reaction.key(), "done");
         award(caster, "chemist", reaction.key());
     }

@@ -1,9 +1,10 @@
-"""Writes Spellwright's JSON: item model definitions, models, blockstates, recipes, advancements,
+"""(1.21.1 branch) Writes Spellwright's JSON: item model definitions, models, blockstates, recipes, advancements,
 loot tables, tags, equipment and the English lang file. Usage: python3 tools/make_data.py"""
 import json, os
 R = os.path.join(os.path.dirname(__file__), '..', 'common/src/main/resources')
 A = R + '/assets/spellwright'; D = R + '/data/spellwright'
 def w(path, obj):
+    if '/items/' in path or '/equipment/' in path: return  # 26.x only
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f: json.dump(obj, f, indent=2); f.write('\n')
 
@@ -12,7 +13,7 @@ SPELLS = [  # name, school, title, description
  ('firebolt', 'ember', 'Firebolt', 'A bolt of fire that sets the target alight.'),
  ('flame_dash', 'ember', 'Flame Dash', 'Dash forward, burning everything in your path.'),
  ('fireball', 'ember', 'Fireball', 'An exploding ball of fire. Doesn\'t break blocks by default.'),
- ('frost_bolt', 'frost', 'Frost Bolt', 'Slows and freezes the target. Turns water into brittle ice.'),
+ ('frost_bolt', 'frost', 'Frost Bolt', 'Slows and freezes the target. Freezes water where it lands.'),
  ('ice_wall', 'frost', 'Ice Wall', 'Raises a wall of ice in front of you that melts after 10 seconds.'),
  ('blizzard', 'frost', 'Blizzard', 'A 6 second snowstorm where you aim that slows and freezes.'),
  ('spark', 'storm', 'Spark', 'A zap that jumps to two more enemies.'),
@@ -44,7 +45,8 @@ for s in SCHOOLS:
     gen_model(f'{s}_spell_page', [f'spellwright:item/{s}_spell_page'])
     gen_model(f'{s}_orb', [f'spellwright:item/{s}_orb'])
     w(f'{A}/items/{s}_orb.json', {'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{s}_orb'}})
-gen_model('spell_page', ['spellwright:item/spell_page'])
+w(f'{A}/models/item/spell_page.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'spellwright:item/spell_page'},
+    'overrides': [{'predicate': {'spellwright:school': (i + 1) / 10 - 0.05}, 'model': f'spellwright:item/{s}_spell_page'} for i, s in enumerate(SCHOOLS)]})
 w(f'{A}/items/spell_page.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:component', 'component': 'spellwright:spell',
     'cases': [{'when': f'spellwright:{n}', 'model': {'type': 'minecraft:model', 'model': f'spellwright:item/{s}_spell_page'}} for n, s, _, _ in SPELLS],
     'fallback': {'type': 'minecraft:model', 'model': 'spellwright:item/spell_page'}}})
@@ -72,7 +74,7 @@ w(R + '/data/minecraft/tags/block/mineable/pickaxe.json', {'values': ['spellwrig
 # recipes
 def shaped(name, pattern, key, result, count=1):
     w(f'{D}/recipe/{name}.json', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
-        'key': key, 'result': {'id': result, 'count': count}})
+        'key': {k: ({'tag': v[1:]} if v.startswith('#') else {'item': v}) for k, v in key.items()}, 'result': {'id': result, 'count': count}})
 shaped('apprentice_wand', ['  A', ' S ', 'S  '], {'A': 'minecraft:amethyst_shard', 'S': 'minecraft:stick'}, 'spellwright:apprentice_wand')
 shaped('arcane_table', [' B ', 'APA', 'OOO'], {'B': 'minecraft:book', 'A': 'minecraft:amethyst_shard', 'P': '#minecraft:planks', 'O': 'minecraft:obsidian'}, 'spellwright:arcane_table')
 robe_patterns = {'mage_hood': ['WWW', 'WAW'], 'mage_robe': ['WAW', 'WWW', 'WWW'], 'mage_leggings': ['WWW', 'WAW', 'W W'], 'mage_boots': ['W W', 'LAL']}
@@ -80,8 +82,9 @@ for n, pat in robe_patterns.items():
     key = {'W': '#minecraft:wool', 'A': 'minecraft:amethyst_shard'}
     if 'L' in ''.join(pat): key['L'] = 'minecraft:leather'
     shaped(n, pat, key, f'spellwright:{n}')
-    w(f'{D}/recipe/{n}_dyed.json', {'type': 'minecraft:crafting_dye', 'dye': '#minecraft:dyes', 'group': 'dyed_mage_robes',
-        'target': f'spellwright:{n}', 'result': {'id': f'spellwright:{n}'}})
+
+# robes are dyed like leather armor (vanilla armor_dye recipe reads this tag)
+w(R + '/data/minecraft/tags/item/dyeable.json', {'values': [f'spellwright:{n}' for n in ROBES]})
 
 # advancements
 def adv(path, icon, title, desc, parent=None, criteria=None, frame='task', hidden=False, toast=True):
@@ -131,7 +134,7 @@ L = {
  'effect.spellwright.scorched': 'Scorched', 'effect.spellwright.chilled': 'Chilled', 'effect.spellwright.charged': 'Charged',
  'effect.spellwright.rooted': 'Rooted', 'effect.spellwright.stunned': 'Stunned', 'effect.spellwright.silenced': 'Silenced',
  'key.spellwright.next_spell': 'Next spell (sneak: previous)', 'key.spellwright.previous_spell': 'Previous spell',
- 'key.category.spellwright.controls': 'Spellwright',
+ 'key.categories.spellwright': 'Spellwright',
  'spellwright.mana': 'mana',
  'spellwright.hud.no_spells': 'No spells',
  'spellwright.cost': 'Cost: %s levels',

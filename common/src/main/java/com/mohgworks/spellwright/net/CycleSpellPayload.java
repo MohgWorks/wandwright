@@ -35,9 +35,9 @@ public record CycleSpellPayload(int step) implements CustomPacketPayload {
             WandItem.setSpells(stack, next);
             Spell spell = next.selectedSpell();
             if (spell != null) {
-                player.sendOverlayMessage(spell.displayName().copy().withColor(spell.school().color)
+                player.displayClientMessage(spell.displayName().copy().withColor(spell.school().color)
                         .append(Component.literal("  " + wand.cost(spell) + " ").withColor(0xB070F0))
-                        .append(Component.translatable("spellwright.mana").withColor(0xB070F0)));
+                        .append(Component.translatable("spellwright.mana").withColor(0xB070F0)), true);
             }
             return;
         }

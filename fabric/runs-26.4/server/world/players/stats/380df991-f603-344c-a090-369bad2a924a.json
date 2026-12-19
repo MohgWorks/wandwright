@@ -1,0 +1,26 @@
+{
+  "stats": {
+    "minecraft:killed_by": {
+      "minecraft:slime": 1
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 2668,
+      "minecraft:walk_one_cm": 107,
+      "minecraft:total_world_time": 7394,
+      "minecraft:leave_game": 2,
+      "minecraft:fly_one_cm": 120,
+      "minecraft:mob_kills": 13,
+      "minecraft:damage_taken": 240,
+      "minecraft:play_time": 7394,
+      "minecraft:deaths": 1,
+      "minecraft:time_since_death": 2337
+    },
+    "minecraft:killed": {
+      "minecraft:pillager": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:wheat_seeds": 14
+    }
+  },
+  "DataVersion": 5141
+}
