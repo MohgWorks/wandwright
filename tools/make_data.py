@@ -1,7 +1,7 @@
-"""(1.21.1 branch) Writes Wandwright's JSON: item model definitions, models, blockstates, recipes, advancements,
+"""(1.20.1 branch) Writes Wandwright's JSON: item model definitions, models, blockstates, recipes, advancements,
 loot tables, tags, equipment and the English lang file. Usage: python3 tools/make_data.py"""
 import json, os
-R = os.path.join(os.path.dirname(__file__), '..', 'common/src/main/resources')
+R = os.path.join(os.path.dirname(__file__), '..', 'src/main/resources')
 A = R + '/assets/wandwright'; D = R + '/data/wandwright'
 def w(path, obj):
     if '/items/' in path or '/equipment/' in path: return  # 26.x only
@@ -63,18 +63,19 @@ w(f'{A}/models/block/arcane_table.json', {'parent': 'minecraft:block/cube', 'tex
     'down': 'minecraft:block/dark_oak_planks', 'up': 'wandwright:block/arcane_table_top', 'particle': 'wandwright:block/arcane_table_side',
     'north': 'wandwright:block/arcane_table_side', 'south': 'wandwright:block/arcane_table_side',
     'east': 'wandwright:block/arcane_table_side', 'west': 'wandwright:block/arcane_table_side'}})
+w(f'{A}/models/item/arcane_table.json', {'parent': 'wandwright:block/arcane_table'})
 w(f'{A}/items/arcane_table.json', {'model': {'type': 'minecraft:model', 'model': 'wandwright:block/arcane_table'}})
 w(f'{A}/blockstates/conjured_ice.json', {'variants': {'': {'model': 'wandwright:block/conjured_ice'}}})
 w(f'{A}/models/block/conjured_ice.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'wandwright:block/conjured_ice'}})
-w(f'{D}/loot_table/blocks/arcane_table.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0,
+w(f'{D}/loot_tables/blocks/arcane_table.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0,
     'entries': [{'type': 'minecraft:item', 'name': 'wandwright:arcane_table'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-w(R + '/data/minecraft/tags/block/mineable/axe.json', {'values': ['wandwright:arcane_table']})
-w(R + '/data/minecraft/tags/block/mineable/pickaxe.json', {'values': ['wandwright:conjured_ice']})
+w(R + '/data/minecraft/tags/blocks/mineable/axe.json', {'values': ['wandwright:arcane_table']})
+w(R + '/data/minecraft/tags/blocks/mineable/pickaxe.json', {'values': ['wandwright:conjured_ice']})
 
 # recipes
 def shaped(name, pattern, key, result, count=1):
-    w(f'{D}/recipe/{name}.json', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
-        'key': {k: ({'tag': v[1:]} if v.startswith('#') else {'item': v}) for k, v in key.items()}, 'result': {'id': result, 'count': count}})
+    w(f'{D}/recipes/{name}.json', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
+        'key': {k: ({'tag': v[1:]} if v.startswith('#') else {'item': v}) for k, v in key.items()}, 'result': {'item': result, 'count': count}})
 shaped('apprentice_wand', ['  A', ' S ', 'S  '], {'A': 'minecraft:amethyst_shard', 'S': 'minecraft:stick'}, 'wandwright:apprentice_wand')
 shaped('arcane_table', [' B ', 'APA', 'OOO'], {'B': 'minecraft:book', 'A': 'minecraft:amethyst_shard', 'P': '#minecraft:planks', 'O': 'minecraft:obsidian'}, 'wandwright:arcane_table')
 robe_patterns = {'mage_hood': ['WWW', 'WAW'], 'mage_robe': ['WAW', 'WWW', 'WWW'], 'mage_leggings': ['WWW', 'WAW', 'W W'], 'mage_boots': ['W W', 'LAL']}
@@ -83,22 +84,21 @@ for n, pat in robe_patterns.items():
     if 'L' in ''.join(pat): key['L'] = 'minecraft:leather'
     shaped(n, pat, key, f'wandwright:{n}')
 
-# robes are dyed like leather armor (vanilla armor_dye recipe reads this tag)
-w(R + '/data/minecraft/tags/item/dyeable.json', {'values': [f'wandwright:{n}' for n in ROBES]})
+# robes are dyed like leather armor: the items implement DyeableLeatherItem, which the armor_dye recipe checks
 
 # advancements
 def adv(path, icon, title, desc, parent=None, criteria=None, frame='task', hidden=False, toast=True):
-    obj = {'display': {'icon': {'id': icon}, 'title': {'translate': f'advancements.wandwright.{path.replace("/", ".")}.title'},
+    obj = {'display': {'icon': {'item': icon}, 'title': {'translate': f'advancements.wandwright.{path.replace("/", ".")}.title'},
            'description': {'translate': f'advancements.wandwright.{path.replace("/", ".")}.description'},
            'frame': frame, 'show_toast': toast, 'announce_to_chat': toast, 'hidden': hidden},
            'criteria': criteria or {'done': {'trigger': 'minecraft:impossible'}}}
     if parent: obj['parent'] = parent
     else: obj['display']['background'] = 'minecraft:block/amethyst_block'
-    w(f'{D}/advancement/{path}.json', obj)
+    w(f'{D}/advancements/{path}.json', obj)
     LANG[f'advancements.wandwright.{path.replace("/", ".")}.title'] = title
     LANG[f'advancements.wandwright.{path.replace("/", ".")}.description'] = desc
 LANG = {}
-def has(item): return {'has': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': item}]}}}
+def has(item): return {'has': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': [item]}]}}}
 adv('root', 'wandwright:apprentice_wand', 'Wandwright', 'Make an Apprentice Wand', criteria=has('wandwright:apprentice_wand'), toast=False)
 adv('first_spell', 'wandwright:firebolt_orb' if False else 'wandwright:ember_orb', 'Abracadabra', 'Cast your first spell', 'wandwright:root')
 adv('arcane_table', 'wandwright:arcane_table', 'Desk Job', 'Make an Arcane Table', 'wandwright:root', has('wandwright:arcane_table'))

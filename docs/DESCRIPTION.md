@@ -21,7 +21,7 @@
 
 ### How you get them
 
-Build an **Arcane Table** and write spell pages from paper, lapis and a reagent (coal for Firebolt, a breeze rod for Thunderstrike, and so on), paid for with XP. Bind pages to a wand, then press **V** to switch between them. Pages also show up in dungeons, temples, mansions, stronghold libraries, end cities and trial vaults.
+Build an **Arcane Table** and write spell pages from paper, lapis and a reagent (coal for Firebolt, a lightning rod for Thunderstrike, and so on), paid for with XP. Bind pages to a wand, then press **V** to switch between them. Pages also show up in dungeons, temples, mansions, stronghold libraries and end cities.
 
 ![Mage Robes](https://raw.githubusercontent.com/MohgWorks/wandwright/main/docs/screenshots/mage-robes.jpg)
 

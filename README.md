@@ -21,7 +21,7 @@ You can also sneak + use a spell page to cast it once without a wand or mana.
 |---|---|---|---|
 | Ember | Firebolt (coal) | Flame Dash (blaze powder) | Fireball (ghast tear) |
 | Frost | Frost Bolt (snowball) | Ice Wall (packed ice) | Blizzard (blue ice) |
-| Storm | Spark (copper ingot) | Gust (lightning rod) | Thunderstrike (breeze rod) |
+| Storm | Spark (copper ingot) | Gust (phantom membrane) | Thunderstrike (lightning rod) |
 | Verdant | Mend (bone meal) | Entangle (glow berries) | Overgrowth (golden apple) |
 | Ender | Blink (ender pearl) | Pocket Void (eye of ender) | Recall (shulker shell) |
 | Echo | Echo Sight | Silence | Sonic Pulse |
