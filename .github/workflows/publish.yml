@@ -43,6 +43,8 @@ jobs:
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_ID || '1887338' }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          # CurseForge marked this project rejected (Dec 21); keep going so Modrinth still gets the file.
+          curseforge-fail-mode: warn
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: build/libs/*.jar
           name: Wandwright ${{ steps.version.outputs.mod }} (Forge 1.20.1)
