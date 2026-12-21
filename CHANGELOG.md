@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Fixed the Arcane Table showing as a missing (purple and black) item in inventories and hands.
+
 ## 1.0.0
 
 First release for Minecraft 1.21.1 on Fabric and NeoForge (same features as the 26.4 version).

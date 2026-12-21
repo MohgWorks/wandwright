@@ -63,6 +63,7 @@ w(f'{A}/models/block/arcane_table.json', {'parent': 'minecraft:block/cube', 'tex
     'down': 'minecraft:block/dark_oak_planks', 'up': 'wandwright:block/arcane_table_top', 'particle': 'wandwright:block/arcane_table_side',
     'north': 'wandwright:block/arcane_table_side', 'south': 'wandwright:block/arcane_table_side',
     'east': 'wandwright:block/arcane_table_side', 'west': 'wandwright:block/arcane_table_side'}})
+w(f'{A}/models/item/arcane_table.json', {'parent': 'wandwright:block/arcane_table'})
 w(f'{A}/items/arcane_table.json', {'model': {'type': 'minecraft:model', 'model': 'wandwright:block/arcane_table'}})
 w(f'{A}/blockstates/conjured_ice.json', {'variants': {'': {'model': 'wandwright:block/conjured_ice'}}})
 w(f'{A}/models/block/conjured_ice.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'wandwright:block/conjured_ice'}})
